@@ -1,0 +1,44 @@
+experiment:
+  name: default_experiment
+  seed: 42
+  output_dir: runs/${experiment.name}
+  pruning_rate: 0.40
+  retrain: false
+
+model:
+  name: deit_base_patch16_224
+  pretrained: true
+  checkpoint: null
+
+dataset:
+  name: imagenet
+  root: null
+  sub_task: T1-10
+  sub_task_file: null
+
+skp:
+  steps: 10000
+  batch_size: 1
+  lr_mask: 0.001
+  lr_beta: 0.1
+  weight_decay: 0.05
+  beta_init: 5.0
+  mask_init: ones
+  optimizer: adamw
+  lr_scheduler: constant
+  apply_to: mlp
+  eval_every: 1000
+  head_focus: true
+  non_target_bias: -1000000000.0
+
+ofp:
+  calibration_samples: 128
+  sampling: random
+  mlp_target: uniform
+  align_to: 8
+  w2_strategy: optimize
+  rho: null
+
+logging:
+  level: INFO
+  log_to_file: true
