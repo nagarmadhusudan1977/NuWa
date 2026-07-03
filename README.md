@@ -395,4 +395,4 @@ Output lands in `runs/<experiment_name>/<timestamp>/`:
 
 A couple of honest caveats worth knowing: an audit doc bundled in this zip (`docs/reproduction_audit.md`) flags that **no one has yet validated this pipeline's outputs against the paper's actual Table 1/2 numbers** — it's algorithmically complete but numerically unverified. Also, only DeiT-Base/Small/Tiny + ViT-Large on ImageNet are implemented; CIFAR and COCO/Swin are stubs only, despite what the first repo you showed me suggested.
 
-Want me to also pull the `T0-1000.txt` (full 1000-class) file, or help you write a val-set restructuring script if your ILSVRC2012 val folder is still flat files?
+Want me to also pull the `T0-1000.txt` (full 1000-class) file, or help you write a val-set restructuring script if your ILSVRC2012 val folder is still flat files?"# NuWa" 
