@@ -1,0 +1,555 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   NuWa Research Platform — Global Dark Theme
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* ── Design Tokens ─────────────────────────────────────────────────── */
+:root {
+  --bg-primary:        #0d1117;
+  --bg-secondary:      #161b22;
+  --bg-tertiary:       #1c2128;
+  --bg-card:           #1c2128cc;
+  --bg-card-hover:     #21272fff;
+  --border-default:    #30363d;
+  --border-accent:     #58a6ff40;
+  --text-primary:      #e6edf3;
+  --text-secondary:    #8b949e;
+  --text-muted:        #6e7681;
+  --accent-blue:       #58a6ff;
+  --accent-purple:     #bc8cff;
+  --accent-green:      #3fb950;
+  --accent-orange:     #f78166;
+  --accent-yellow:     #d29922;
+  --accent-teal:       #39d353;
+  --accent-red:        #f85149;
+  --gradient-primary:  linear-gradient(135deg, #58a6ff20, #bc8cff20);
+  --gradient-hero:     linear-gradient(135deg, #0d1117 0%, #161b22 50%, #1c2128 100%);
+  --shadow-sm:         0 1px 3px rgba(0,0,0,0.4);
+  --shadow-md:         0 4px 12px rgba(0,0,0,0.5);
+  --shadow-lg:         0 8px 32px rgba(0,0,0,0.6);
+  --radius-sm:         6px;
+  --radius-md:         10px;
+  --radius-lg:         16px;
+  --font-mono:         'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+  --font-sans:         'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --transition:        all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Base Streamlit overrides ───────────────────────────────────────── */
+.main .block-container {
+  padding-top: 1.5rem;
+  padding-bottom: 3rem;
+  max-width: 100%;
+}
+
+.stApp {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+}
+
+/* Sidebar */
+section[data-testid="stSidebar"] {
+  background: var(--bg-secondary);
+  border-right: 1px solid var(--border-default);
+}
+
+section[data-testid="stSidebar"] .block-container {
+  padding-top: 1rem;
+}
+
+/* Hide Streamlit default header and footer */
+#MainMenu { visibility: hidden; }
+footer { visibility: hidden; }
+header { visibility: hidden; }
+
+/* ── Metric Cards ───────────────────────────────────────────────────── */
+.nuwa-metric-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  padding: 1.25rem 1.5rem;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.nuwa-metric-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--gradient-primary);
+  opacity: 0;
+  transition: var(--transition);
+}
+
+.nuwa-metric-card:hover {
+  border-color: var(--border-accent);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.nuwa-metric-card:hover::before {
+  opacity: 1;
+}
+
+.nuwa-metric-card .metric-icon {
+  font-size: 1.75rem;
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+.nuwa-metric-card .metric-label {
+  font-size: 0.78rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+  margin-bottom: 0.4rem;
+}
+
+.nuwa-metric-card .metric-value {
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.nuwa-metric-card .metric-delta {
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-top: 0.35rem;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.nuwa-metric-card .metric-delta.positive { color: var(--accent-green); }
+.nuwa-metric-card .metric-delta.negative { color: var(--accent-red); }
+.nuwa-metric-card .metric-delta.neutral  { color: var(--text-secondary); }
+
+/* ── Glassmorphism Cards ────────────────────────────────────────────── */
+.glass-card {
+  background: rgba(28, 33, 40, 0.75);
+  border: 1px solid rgba(48, 54, 61, 0.8);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: var(--shadow-md);
+  transition: var(--transition);
+}
+
+.glass-card:hover {
+  border-color: rgba(88, 166, 255, 0.3);
+  box-shadow: var(--shadow-lg), 0 0 0 1px rgba(88, 166, 255, 0.1);
+}
+
+/* ── Page Header ────────────────────────────────────────────────────── */
+.nuwa-page-header {
+  padding: 1.5rem 0 1rem;
+  border-bottom: 1px solid var(--border-default);
+  margin-bottom: 1.5rem;
+  position: relative;
+}
+
+.nuwa-page-header::after {
+  content: '';
+  position: absolute;
+  bottom: -1px; left: 0;
+  width: 60px; height: 2px;
+  background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
+  border-radius: 2px;
+}
+
+.nuwa-page-header .page-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.nuwa-page-header .page-subtitle {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin-top: 0.4rem;
+}
+
+/* ── Stage Badges ───────────────────────────────────────────────────── */
+.stage-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.stage-badge.skp       { background: rgba(88, 166, 255, 0.15); color: #58a6ff; border: 1px solid rgba(88, 166, 255, 0.3); }
+.stage-badge.head_focus{ background: rgba(188, 140, 255, 0.15); color: #bc8cff; border: 1px solid rgba(188, 140, 255, 0.3); }
+.stage-badge.ofp       { background: rgba(63, 185, 80, 0.15); color: #3fb950; border: 1px solid rgba(63, 185, 80, 0.3); }
+.stage-badge.eval      { background: rgba(210, 153, 34, 0.15); color: #d29922; border: 1px solid rgba(210, 153, 34, 0.3); }
+.stage-badge.complete  { background: rgba(63, 185, 80, 0.2); color: #3fb950; border: 1px solid rgba(63, 185, 80, 0.4); }
+.stage-badge.running   { background: rgba(88, 166, 255, 0.2); color: #58a6ff; border: 1px solid rgba(88, 166, 255, 0.4); }
+.stage-badge.pending   { background: rgba(110, 118, 129, 0.15); color: #6e7681; border: 1px solid rgba(110, 118, 129, 0.3); }
+.stage-badge.failed    { background: rgba(248, 81, 73, 0.15); color: #f85149; border: 1px solid rgba(248, 81, 73, 0.3); }
+
+/* ── Terminal / Log Output ──────────────────────────────────────────── */
+.log-terminal {
+  background: #010409;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  line-height: 1.6;
+  overflow-y: auto;
+  max-height: 500px;
+  color: #c9d1d9;
+}
+
+.log-terminal .log-info    { color: #79c0ff; }
+.log-terminal .log-warning { color: #d29922; }
+.log-terminal .log-error   { color: #f85149; }
+.log-terminal .log-debug   { color: #6e7681; }
+.log-terminal .log-ts      { color: #484f58; margin-right: 0.5rem; }
+.log-terminal .log-stage   { color: #bc8cff; font-weight: 600; }
+
+/* ── Run cards ──────────────────────────────────────────────────────── */
+.run-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.25rem;
+  cursor: pointer;
+  transition: var(--transition);
+  margin-bottom: 0.5rem;
+}
+
+.run-card:hover {
+  border-color: rgba(88, 166, 255, 0.5);
+  background: var(--bg-card-hover);
+  box-shadow: var(--shadow-sm);
+}
+
+.run-card.selected {
+  border-color: var(--accent-blue);
+  background: rgba(88, 166, 255, 0.08);
+}
+
+.run-card .run-name {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+}
+
+.run-card .run-meta {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-top: 0.25rem;
+}
+
+/* ── Progress bars ──────────────────────────────────────────────────── */
+.nuwa-progress-bar {
+  background: var(--bg-tertiary);
+  border-radius: 999px;
+  height: 8px;
+  overflow: hidden;
+  position: relative;
+}
+
+.nuwa-progress-bar .fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
+  transition: width 0.4s ease;
+  position: relative;
+}
+
+.nuwa-progress-bar .fill::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(90deg, transparent 40%, rgba(255,255,255,0.15) 50%, transparent 60%);
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* ── Class cards (Dataset Explorer) ────────────────────────────────── */
+.class-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  padding: 0.85rem;
+  transition: var(--transition);
+  height: 100%;
+}
+
+.class-card:hover {
+  border-color: rgba(88, 166, 255, 0.4);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.class-card .class-name {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.class-card .class-wnid {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--accent-blue);
+  margin-top: 0.15rem;
+}
+
+.class-card .class-counts {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  margin-top: 0.4rem;
+  display: flex;
+  gap: 0.75rem;
+}
+
+/* ── Comparison table ───────────────────────────────────────────────── */
+.comparison-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.87rem;
+}
+
+.comparison-table th {
+  background: var(--bg-tertiary);
+  padding: 0.7rem 1rem;
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--border-default);
+}
+
+.comparison-table td {
+  padding: 0.65rem 1rem;
+  border-bottom: 1px solid rgba(48, 54, 61, 0.5);
+  color: var(--text-primary);
+  transition: background 0.15s;
+}
+
+.comparison-table tr:hover td {
+  background: rgba(88, 166, 255, 0.04);
+}
+
+.comparison-table .best { color: var(--accent-green); font-weight: 600; }
+.comparison-table .worst { color: var(--accent-red); }
+
+/* ── Status indicators ──────────────────────────────────────────────── */
+.status-dot {
+  display: inline-block;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  margin-right: 0.5rem;
+}
+.status-dot.green  { background: var(--accent-green); box-shadow: 0 0 6px var(--accent-green); }
+.status-dot.blue   { background: var(--accent-blue); box-shadow: 0 0 6px var(--accent-blue); }
+.status-dot.orange { background: var(--accent-orange); box-shadow: 0 0 6px var(--accent-orange); }
+.status-dot.red    { background: var(--accent-red); box-shadow: 0 0 6px var(--accent-red); }
+.status-dot.gray   { background: var(--text-muted); }
+.status-dot.pulse  { animation: pulse-dot 1.5s ease-in-out infinite; }
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.6; transform: scale(0.85); }
+}
+
+/* ── Dividers ───────────────────────────────────────────────────────── */
+.nuwa-divider {
+  border: none;
+  border-top: 1px solid var(--border-default);
+  margin: 1.5rem 0;
+}
+
+/* ── Quick Launch buttons ───────────────────────────────────────────── */
+.quick-launch-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.9rem 1.2rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-default);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition);
+  text-decoration: none;
+  width: 100%;
+}
+
+.quick-launch-btn:hover {
+  border-color: var(--accent-blue);
+  background: rgba(88, 166, 255, 0.08);
+  transform: translateX(3px);
+}
+
+.quick-launch-btn .btn-icon {
+  font-size: 1.2rem;
+  width: 1.5rem;
+  text-align: center;
+}
+
+/* ── Code / YAML preview ────────────────────────────────────────────── */
+.yaml-preview {
+  background: #010409;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  line-height: 1.65;
+  color: #c9d1d9;
+  overflow: auto;
+  max-height: 400px;
+}
+
+/* ── Animation ──────────────────────────────────────────────────────── */
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.animate-in {
+  animation: fade-in-up 0.4s ease both;
+}
+
+/* Stagger children */
+.animate-in:nth-child(1) { animation-delay: 0.0s; }
+.animate-in:nth-child(2) { animation-delay: 0.05s; }
+.animate-in:nth-child(3) { animation-delay: 0.1s; }
+.animate-in:nth-child(4) { animation-delay: 0.15s; }
+.animate-in:nth-child(5) { animation-delay: 0.2s; }
+.animate-in:nth-child(6) { animation-delay: 0.25s; }
+
+/* ── Scrollbar ──────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-primary); }
+::-webkit-scrollbar-thumb { background: var(--border-default); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+/* ── Hero banner (Home page) ────────────────────────────────────────── */
+.nuwa-hero {
+  background: linear-gradient(135deg, rgba(88,166,255,0.06) 0%, rgba(188,140,255,0.06) 100%);
+  border: 1px solid rgba(88,166,255,0.15);
+  border-radius: var(--radius-lg);
+  padding: 2.5rem 2rem;
+  text-align: center;
+  margin-bottom: 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.nuwa-hero::before {
+  content: '';
+  position: absolute;
+  top: -50%; left: -50%;
+  width: 200%; height: 200%;
+  background: radial-gradient(ellipse at center, rgba(88,166,255,0.04) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.nuwa-hero h1 {
+  font-size: 2.5rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #58a6ff, #bc8cff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 0.5rem;
+}
+
+.nuwa-hero p {
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+  max-width: 580px;
+  margin: 0 auto;
+}
+
+/* ── Inference result card ──────────────────────────────────────────── */
+.inference-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  transition: var(--transition);
+}
+
+.inference-card .model-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+  margin-bottom: 0.5rem;
+}
+
+.inference-card .top-pred {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.inference-card .top-conf {
+  font-size: 0.85rem;
+  color: var(--accent-blue);
+  margin-top: 0.15rem;
+}
+
+/* ── Sidebar logo ───────────────────────────────────────────────────── */
+.nuwa-sidebar-logo {
+  text-align: center;
+  padding: 1rem 0 1.5rem;
+  border-bottom: 1px solid var(--border-default);
+  margin-bottom: 1rem;
+}
+
+.nuwa-sidebar-logo .logo-text {
+  font-size: 1.5rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #58a6ff, #bc8cff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.02em;
+}
+
+.nuwa-sidebar-logo .logo-sub {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* ── Responsive adjustments ─────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .nuwa-hero h1 { font-size: 1.8rem; }
+  .nuwa-metric-card .metric-value { font-size: 1.4rem; }
+}

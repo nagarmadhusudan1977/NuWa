@@ -1,0 +1,221 @@
+% ============================================================
+%  references.bib  —  NuWa Thesis Bibliography
+%  Style: IEEE (biblatex-ieee, sorted by citation order)
+% ============================================================
+
+% ── Primary paper ──────────────────────────────────────────
+@inproceedings{wei2026nuwa,
+  author    = {Wei, Jiahao and others},
+  title     = {{NuWa}: Deriving Lightweight Class-Specific Vision
+               Transformers for Edge Devices},
+  booktitle = {Proceedings of the IEEE/CVF Conference on Computer
+               Vision and Pattern Recognition (CVPR)},
+  year      = {2026},
+  note      = {arXiv:2504.03118v2},
+  url       = {https://arxiv.org/html/2504.03118v2}
+}
+
+% ── Vision Transformers ────────────────────────────────────
+@inproceedings{dosovitskiy2020image,
+  author    = {Dosovitskiy, Alexey and Beyer, Lucas and Kolesnikov,
+               Alexander and Weissenborn, Dirk and Zhai, Xiaohua and
+               Unterthiner, Thomas and Dehghani, Mostafa and Minderer,
+               Matthias and Heigold, Georg and Gelly, Sylvain and
+               Uszkoreit, Jakob and Houlsby, Neil},
+  title     = {An Image is Worth 16$\times$16 Words: Transformers for
+               Image Recognition at Scale},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2021},
+  url       = {https://openreview.net/forum?id=YicbFdNTTy}
+}
+
+@inproceedings{touvron2021training,
+  author    = {Touvron, Hugo and Cord, Matthieu and Douze, Matthijs and
+               Massa, Francisco and Sablayrolles, Alexandre and
+               J{\'e}gou, Herv{\'e}},
+  title     = {Training Data-Efficient Image Transformers \& Distillation
+               Through Attention},
+  booktitle = {Proceedings of the 38th International Conference on Machine
+               Learning (ICML)},
+  pages     = {10347--10357},
+  year      = {2021},
+  publisher = {PMLR}
+}
+
+@article{vaswani2017attention,
+  author    = {Vaswani, Ashish and Shazeer, Noam and Parmar, Niki and
+               Uszkoreit, Jakob and Jones, Llion and Gomez, Aidan N. and
+               Kaiser, {\L}ukasz and Polosukhin, Illia},
+  title     = {Attention Is All You Need},
+  journal   = {Advances in Neural Information Processing Systems (NeurIPS)},
+  volume    = {30},
+  year      = {2017}
+}
+
+% ── Pruning methods ────────────────────────────────────────
+@inproceedings{han2015deep,
+  author    = {Han, Song and Pool, Jeff and Tran, John and Dally, William},
+  title     = {Learning Both Weights and Connections for Efficient Neural
+               Networks},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  pages     = {1135--1143},
+  year      = {2015}
+}
+
+@article{sun2023wanda,
+  author    = {Sun, Mingjie and Liu, Zhuang and Bair, Anna and
+               Kolter, J. Zico},
+  title     = {A Simple and Effective Pruning Approach for Large Language
+               Models},
+  journal   = {arXiv preprint arXiv:2306.11695},
+  year      = {2023},
+  url       = {https://arxiv.org/abs/2306.11695}
+}
+
+@inproceedings{yu2022xpruner,
+  author    = {Yu, Lu and Xiang, Wei},
+  title     = {{X-Pruner}: e{X}plainability-Aware Pruning for Vision
+               Transformers},
+  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision
+               and Pattern Recognition (CVPR)},
+  pages     = {12162--12171},
+  year      = {2023}
+}
+
+@inproceedings{yang2023dcvit,
+  author    = {Yang, Yucheng and others},
+  title     = {{DC-ViT}: Dual-Criterion Vision Transformer Pruning},
+  booktitle = {Proceedings of the IEEE/CVF International Conference on
+               Computer Vision (ICCV)},
+  year      = {2023}
+}
+
+@inproceedings{ref:recap,
+  author    = {{RECAP Authors}},
+  title     = {{RECAP}: Reconstruction-based Pruning for Vision
+               Transformers},
+  booktitle = {IEEE/CVF Conference on Computer Vision and Pattern
+               Recognition (CVPR)},
+  year      = {2025},
+  publisher = {IEEE}
+}
+
+% ── Knowledge Distillation ─────────────────────────────────
+@article{hinton2015distilling,
+  author    = {Hinton, Geoffrey and Vinyals, Oriol and Dean, Jeff},
+  title     = {Distilling the Knowledge in a Neural Network},
+  journal   = {arXiv preprint arXiv:1503.02531},
+  year      = {2015},
+  url       = {https://arxiv.org/abs/1503.02531}
+}
+
+% ── Frameworks ─────────────────────────────────────────────
+@inproceedings{paszke2019pytorch,
+  author    = {Paszke, Adam and Gross, Sam and Massa, Francisco and
+               Lerer, Adam and Bradbury, James and Chanan, Gregory and
+               Killeen, Trevor and Lin, Zeming and Gimelshein, Natalia and
+               Antiga, Luca and Desmaison, Alban and Kopf, Andreas and
+               Yang, Edward and DeVito, Zachary and Raison, Martin and
+               Tejani, Alykhan and Chilamkurthy, Sasank and Steiner,
+               Benoit and Fang, Lu and Bai, Junjie and Chintala, Soumith},
+  title     = {{PyTorch}: An Imperative Style, High-Performance Deep
+               Learning Library},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  pages     = {8024--8035},
+  year      = {2019}
+}
+
+@misc{rw2019timm,
+  author    = {Wightman, Ross},
+  title     = {{PyTorch Image Models}},
+  year      = {2019},
+  howpublished = {\url{https://github.com/rwightman/pytorch-image-models}},
+  note      = {GitHub repository}
+}
+
+@misc{pydantic,
+  author    = {{Pydantic Contributors}},
+  title     = {Pydantic: Data Validation Using Python Type Hints},
+  year      = {2024},
+  howpublished = {\url{https://docs.pydantic.dev}},
+  note      = {Version 2.x}
+}
+
+% ── Datasets ───────────────────────────────────────────────
+@inproceedings{deng2009imagenet,
+  author    = {Deng, Jia and Dong, Wei and Socher, Richard and Li,
+               Li-Jia and Li, Kai and Fei-Fei, Li},
+  title     = {{ImageNet}: A Large-Scale Hierarchical Image Database},
+  booktitle = {IEEE Conference on Computer Vision and Pattern Recognition
+               (CVPR)},
+  pages     = {248--255},
+  year      = {2009}
+}
+
+% ── SVD / Linear algebra ───────────────────────────────────
+@book{golub2013matrix,
+  author    = {Golub, Gene H. and Van Loan, Charles F.},
+  title     = {Matrix Computations},
+  edition   = {4th},
+  publisher = {Johns Hopkins University Press},
+  year      = {2013}
+}
+
+% ── Edge AI / ViT compression survey ──────────────────────
+@article{liu2022survey,
+  author    = {Liu, Ze and Lin, Yutong and Cao, Yue and Hu, Han and
+               Wei, Yixuan and Zhang, Zheng and Lin, Stephen and Guo,
+               Baining},
+  title     = {Swin Transformer: Hierarchical Vision Transformer Using
+               Shifted Windows},
+  journal   = {Proceedings of the IEEE/CVF International Conference on
+               Computer Vision (ICCV)},
+  pages     = {10012--10022},
+  year      = {2021}
+}
+
+@article{liang2021pruning,
+  author    = {Liang, Tao and Glossner, John and Wang, Lei and Shi, Shaobo
+               and Zhang, Xiaotong},
+  title     = {Pruning and Quantization for Deep Neural Network
+               Acceleration: A Survey},
+  journal   = {Neurocomputing},
+  volume    = {461},
+  pages     = {370--403},
+  year      = {2021}
+}
+
+% ── LoRA ───────────────────────────────────────────────────
+@inproceedings{hu2022lora,
+  author    = {Hu, Edward J. and Shen, Yelong and Wallis, Phillip and
+               Allen-Zhu, Zeyuan and Li, Yuanzhi and Wang, Shean and
+               Wang, Lu and Chen, Weizhu},
+  title     = {{LoRA}: Low-Rank Adaptation of Large Language Models},
+  booktitle = {International Conference on Learning Representations
+               (ICLR)},
+  year      = {2022},
+  url       = {https://openreview.net/forum?id=nZeVKeeFYf9}
+}
+
+% ── Straight-Through Estimator ─────────────────────────────
+@article{bengio2013estimating,
+  author    = {Bengio, Yoshua and L{\'e}onard, Nicholas and Courville,
+               Aaron},
+  title     = {Estimating or Propagating Gradients Through Stochastic
+               Neurons for Conditional Computation},
+  journal   = {arXiv preprint arXiv:1308.3432},
+  year      = {2013},
+  url       = {https://arxiv.org/abs/1308.3432}
+}
+
+% ── Statistical tests ──────────────────────────────────────
+@book{mann1947test,
+  author    = {Mann, Henry B. and Whitney, Donald R.},
+  title     = {On a Test of Whether One of Two Random Variables is
+               Stochastically Larger than the Other},
+  journal   = {The Annals of Mathematical Statistics},
+  volume    = {18},
+  number    = {1},
+  pages     = {50--60},
+  year      = {1947}
+}

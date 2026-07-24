@@ -1,0 +1,62 @@
+experiment:
+  name: Experiment3
+  seed: 42
+  output_dir: runs/${experiment.name}
+  pruning_rate: 0.4
+  retrain: false
+model:
+  name: deit_base_patch16_224
+  pretrained: true
+  checkpoint: null
+  variant: deit_base_patch16_224
+dataset:
+  name: imagenet
+  root: C:\Users\Madhusudan\Desktop\ViT\data\fixtures\imagenet\imagenet-mini
+  sub_task: T7-50
+  sub_task_file: C:\Users\Madhusudan\Desktop\ViT\data\sub_task\imagenet\T7-50.txt
+  train_split: train
+  val_split: val
+  num_workers: null
+skp:
+  steps: 500
+  batch_size: 1
+  lr_mask: 0.001
+  lr_beta: 0.1
+  weight_decay: 0.05
+  beta_init: 5.0
+  mask_init: ones
+  optimizer: adamw
+  lr_scheduler: constant
+  apply_to: mlp
+  eval_every: 1000
+  head_focus: true
+  non_target_bias: -1000000000.0
+  diag_every: 500
+ofp:
+  calibration_samples: 128
+  sampling: random
+  mlp_target: uniform
+  align_to: 8
+  w2_strategy: optimize
+  rho: null
+  rho_strategy: polynomial
+logging:
+  level: INFO
+  log_to_file: true
+hardware:
+  profile: rtx3050_4gb
+  amp: auto
+  gradient_checkpointing: auto
+  max_calibration_chunk: auto
+cache:
+  backend: disk
+  dir: .cache/nuwa
+  enabled: true
+pipeline:
+  stages:
+  - skp
+  - head_focus
+  - ofp
+  - eval
+extensions:
+  enabled: []

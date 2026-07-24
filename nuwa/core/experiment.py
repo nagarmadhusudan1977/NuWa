@@ -70,4 +70,4 @@ class ExperimentContext:
         logger.info("Seed: %s", self.config.experiment.seed)
         logger.info("Git commit: %s (dirty=%s)", self.provenance["git"]["commit"], self.provenance["git"]["dirty"])
         logger.info("Derived rho: %.6f", self.config.ofp.rho)
-        logger.info("Phase 1 skeleton — no algorithm execution")
+        logger.info("Experiment context initialized.")

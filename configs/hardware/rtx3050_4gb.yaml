@@ -1,0 +1,5 @@
+hardware:
+  vram_gb: 4.0
+  gradient_checkpointing_threshold_gb: 6.0
+  default_amp: fp16
+  default_calibration_chunk: 16

@@ -15,9 +15,12 @@ dataset:
   root: null
   sub_task: T1-10
   sub_task_file: null
+  train_split: train
+  val_split: val
+  num_workers: null  # null = auto-resolve from hardware; set an int (incl. 0) to force it
 
 skp:
-  steps: 10000
+  steps: 1000
   batch_size: 1
   lr_mask: 0.001
   lr_beta: 0.1
@@ -38,7 +41,29 @@ ofp:
   align_to: 8
   w2_strategy: optimize
   rho: null
+  rho_strategy: polynomial
 
 logging:
   level: INFO
   log_to_file: true
+
+hardware:
+  profile: rtx3050_4gb
+  amp: auto
+  gradient_checkpointing: auto
+  max_calibration_chunk: auto
+
+cache:
+  backend: disk
+  dir: .cache/nuwa
+  enabled: true
+
+pipeline:
+  stages:
+    - skp
+    - head_focus
+    - ofp
+    - eval
+
+extensions:
+  enabled: []

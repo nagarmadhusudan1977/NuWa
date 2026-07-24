@@ -1,0 +1,5 @@
+hardware:
+  vram_gb: null
+  gradient_checkpointing_threshold_gb: null
+  default_amp: "off"
+  default_calibration_chunk: 8

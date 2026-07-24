@@ -20,6 +20,11 @@ pip install -e ".[dev]"
 python scripts/run_experiment.py --config configs/experiments/deit_base_imagenet_s1.yaml
 ```
 
+'''
+streamlit run dashboard/app.py
+
+'''
+
 This writes artifacts under `runs/<experiment_name>/<timestamp>/`:
 
 - `config.yaml` — resolved configuration snapshot

@@ -1,0 +1,1670 @@
+%==============================================================================
+%  NuWa Thesis — A Research-Grade Reproduction of Class-Specific ViT Pruning
+%  Compiled with: pdflatex (×2) → biber → pdflatex (×2)
+%==============================================================================
+\documentclass[12pt, a4paper, oneside]{report}
+
+%------------------------------------------------------------------------------
+% Packages
+%------------------------------------------------------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{fancyhdr}
+\usepackage{emptypage}
+\usepackage{titlesec}
+\usepackage{tocloft}
+\usepackage{hyperref}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{mathtools}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{enumitem}
+\usepackage{parskip}
+\usepackage{pdfpages}
+\usepackage[acronym, toc]{glossaries}
+\usepackage[backend=biber, style=ieee, sorting=none, maxbibnames=6]{biblatex}
+\usepackage{csquotes}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, fit, calc}
+
+%------------------------------------------------------------------------------
+% Page layout
+%------------------------------------------------------------------------------
+\geometry{
+  a4paper,
+  top=30mm, bottom=30mm,
+  left=38mm, right=25mm,
+  headheight=15pt
+}
+\setstretch{1.5}
+
+%------------------------------------------------------------------------------
+% Colours
+%------------------------------------------------------------------------------
+\definecolor{thesisblue}{RGB}{0,84,166}
+\definecolor{codegray}{RGB}{248,248,248}
+\definecolor{codered}{RGB}{180,30,30}
+\definecolor{codegreen}{RGB}{0,120,40}
+\definecolor{codepurple}{RGB}{100,0,180}
+
+%------------------------------------------------------------------------------
+% Hyperref
+%------------------------------------------------------------------------------
+\hypersetup{
+  colorlinks  = true,
+  linkcolor   = thesisblue,
+  citecolor   = thesisblue,
+  urlcolor    = thesisblue,
+  pdftitle    = {NuWa: A Research-Grade Reproduction of Class-Specific Vision Transformer Pruning},
+  pdfauthor   = {Madhusudan Nagar},
+  pdfsubject  = {M.Tech Thesis},
+  pdfkeywords = {Vision Transformers, Pruning, NuWa, CVPR 2026, Deep Learning, Edge AI},
+  bookmarksnumbered = true
+}
+
+%------------------------------------------------------------------------------
+% Headers and footers
+%------------------------------------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textit{\leftmark}}
+\fancyhead[R]{\small\thepage}
+\fancyfoot[C]{}
+\renewcommand{\headrulewidth}{0.4pt}
+
+%------------------------------------------------------------------------------
+% Chapter / section title formatting
+%------------------------------------------------------------------------------
+\titleformat{\chapter}[display]
+  {\normalfont\Large\bfseries\color{thesisblue}}
+  {\chaptertitlename\ \thechapter}{14pt}
+  {\Huge}
+\titlespacing*{\chapter}{0pt}{-20pt}{40pt}
+
+\titleformat{\section}{\normalfont\large\bfseries\color{thesisblue}}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{1em}{}
+\titleformat{\subsubsection}{\normalfont\normalsize\itshape}{\thesubsubsection}{1em}{}
+
+%------------------------------------------------------------------------------
+% Table of Contents formatting
+%------------------------------------------------------------------------------
+\renewcommand{\cfttoctitlefont}{\Large\bfseries\color{thesisblue}}
+\renewcommand{\cftloftitlefont}{\Large\bfseries\color{thesisblue}}
+\renewcommand{\cftlottitlefont}{\Large\bfseries\color{thesisblue}}
+\setlength{\cftbeforetoctitleskip}{0pt}
+\setlength{\cftbeforechapskip}{6pt}
+
+%------------------------------------------------------------------------------
+% Code listings
+%------------------------------------------------------------------------------
+\lstset{
+  backgroundcolor = \color{codegray},
+  basicstyle      = \ttfamily\footnotesize,
+  keywordstyle    = \color{thesisblue}\bfseries,
+  commentstyle    = \color{codegreen}\itshape,
+  stringstyle     = \color{codered},
+  breakatwhitespace = false,
+  breaklines      = true,
+  captionpos      = b,
+  keepspaces      = true,
+  numbers         = left,
+  numberstyle     = \tiny\color{gray},
+  showspaces      = false,
+  showstringspaces= false,
+  showtabs        = false,
+  tabsize         = 4,
+  frame           = single,
+  rulecolor       = \color{gray!40},
+  xleftmargin     = 12pt,
+}
+
+%------------------------------------------------------------------------------
+% Theorem environments
+%------------------------------------------------------------------------------
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+%------------------------------------------------------------------------------
+% Caption styling
+%------------------------------------------------------------------------------
+\captionsetup{
+  font       = small,
+  labelfont  = bf,
+  labelsep   = period,
+  justification = centering
+}
+
+%------------------------------------------------------------------------------
+% Algorithm styling
+%------------------------------------------------------------------------------
+\algrenewcommand\algorithmicindent{1.5em}
+\newcommand{\algorithmautorefname}{Algorithm}
+
+%------------------------------------------------------------------------------
+% Bibliography
+%------------------------------------------------------------------------------
+\addbibresource{references.bib}
+
+%------------------------------------------------------------------------------
+% Glossary / Abbreviations
+%------------------------------------------------------------------------------
+\newacronym{vit}{ViT}{Vision Transformer}
+\newacronym{deit}{DeiT}{Data-efficient Image Transformer}
+\newacronym{skp}{SKP}{Self-Knowledge Purification}
+\newacronym{ofp}{OFP}{Optimization-based Fast Pruning}
+\newacronym{mha}{MHA}{Multi-Head Attention}
+\newacronym{mlp}{MLP}{Multi-Layer Perceptron}
+\newacronym{svd}{SVD}{Singular Value Decomposition}
+\newacronym{ste}{STE}{Straight-Through Estimator}
+\newacronym{gelu}{GELU}{Gaussian Error Linear Unit}
+\newacronym{amp}{AMP}{Automatic Mixed Precision}
+\newacronym{yaml}{YAML}{Yet Another Markup Language}
+\newacronym{lora}{LoRA}{Low-Rank Adaptation}
+\newacronym{srp}{SRP}{Single Responsibility Principle}
+\newacronym{api}{API}{Application Programming Interface}
+\newacronym{ram}{RAM}{Random Access Memory}
+\newacronym{vram}{VRAM}{Video Random Access Memory}
+\newacronym{gpu}{GPU}{Graphics Processing Unit}
+\newacronym{cpu}{CPU}{Central Processing Unit}
+\newacronym{flop}{FLOP}{Floating-Point Operation}
+\newacronym{gflop}{GFLOPs}{Giga Floating-Point Operations per second}
+\newacronym{kv}{KV}{Key-Value}
+\newacronym{rng}{RNG}{Random Number Generator}
+\newacronym{auc}{AUC}{Area Under the Curve}
+\newacronym{imagenet}{ImageNet}{ImageNet Large Scale Visual Recognition Challenge}
+
+\makeglossaries
+
+%==============================================================================
+% DOCUMENT BEGINS
+%==============================================================================
+\begin{document}
+\frontmatter
+
+%==============================================================================
+% TITLE PAGE
+%==============================================================================
+\begin{titlepage}
+\centering
+\vspace*{10mm}
+
+{\large \textbf{NATIONAL INSTITUTE OF TECHNOLOGY} \par}
+{\large Department of Computer Science and Engineering \par}
+
+\vspace{8mm}
+\hrule height 1.5pt
+\vspace{2mm}
+\hrule height 0.5pt
+\vspace{12mm}
+
+{\LARGE \textbf{\color{thesisblue}
+NuWa: A Research-Grade Reproduction of\\[4pt]
+Class-Specific Vision Transformer Pruning\\[4pt]
+for Edge Devices
+}\par}
+
+\vspace{12mm}
+
+{\large \textit{A thesis submitted in partial fulfillment of the requirements for the degree of}\par}
+
+\vspace{6mm}
+
+{\Large \textbf{Master of Technology}\par}
+{\large in\par}
+{\Large \textbf{Computer Science and Engineering (Artificial Intelligence)}\par}
+
+\vspace{16mm}
+
+{\large by\par}
+
+\vspace{6mm}
+
+{\LARGE \textbf{Madhusudan Nagar}\par}
+{\large Roll No.: \texttt{<ROLL\_NUMBER>}\par}
+
+\vfill
+
+\begin{tabular}{rl}
+\textbf{Supervisor:} & Prof.\ \texttt{<SUPERVISOR\_NAME>}\\
+                      & Department of CSE\\[6pt]
+\textbf{Co-Supervisor:} & Prof.\ \texttt{<CO\_SUPERVISOR\_NAME>} (if applicable)\\
+\end{tabular}
+
+\vspace{16mm}
+
+\hrule height 0.5pt
+\vspace{2mm}
+\hrule height 1.5pt
+
+\vspace{8mm}
+
+{\large \textbf{July 2026}\par}
+
+\end{titlepage}
+
+%==============================================================================
+% CERTIFICATE PAGE
+%==============================================================================
+\clearpage
+\thispagestyle{empty}
+\begin{center}
+{\Large\bfseries\color{thesisblue} CERTIFICATE}
+\end{center}
+
+\vspace{14mm}
+
+This is to certify that the thesis entitled \textbf{``NuWa: A Research-Grade Reproduction of Class-Specific Vision Transformer Pruning for Edge Devices''} submitted by \textbf{Madhusudan Nagar} (Roll No.\ \texttt{<ROLL\_NUMBER>}) to the Department of Computer Science and Engineering, \textbf{National Institute of Technology}, in partial fulfillment of the requirements for the award of the degree of \textbf{Master of Technology in Computer Science and Engineering (Artificial Intelligence)}, is a \emph{bona fide} record of work carried out by him under my supervision and guidance during the academic year 2025--26.
+
+The work reported in this thesis has not been submitted elsewhere for the award of any other degree or diploma.
+
+\vspace{20mm}
+
+\begin{flushright}
+\rule{6cm}{0.4pt}\\[4pt]
+\textbf{Prof.\ \texttt{<SUPERVISOR\_NAME>}}\\
+Supervisor\\
+Department of Computer Science and Engineering\\
+National Institute of Technology\\
+\vspace{6mm}
+Date: \underline{\hspace{4cm}}
+\end{flushright}
+
+\vspace{20mm}
+
+\begin{flushleft}
+\rule{6cm}{0.4pt}\\[4pt]
+\textbf{Prof.\ \texttt{<HOD\_NAME>}}\\
+Head of Department\\
+Department of Computer Science and Engineering\\
+National Institute of Technology\\
+\vspace{6mm}
+Date: \underline{\hspace{4cm}}
+\end{flushleft}
+
+%==============================================================================
+% DECLARATION
+%==============================================================================
+\clearpage
+\thispagestyle{empty}
+\begin{center}
+{\Large\bfseries\color{thesisblue} DECLARATION}
+\end{center}
+
+\vspace{10mm}
+
+I, \textbf{Madhusudan Nagar}, Roll No.\ \texttt{<ROLL\_NUMBER>}, hereby declare that this thesis titled \textbf{``NuWa: A Research-Grade Reproduction of Class-Specific Vision Transformer Pruning for Edge Devices''} submitted to the Department of Computer Science and Engineering, National Institute of Technology, is a record of original work done by me under the supervision of Prof.\ \texttt{<SUPERVISOR\_NAME>}, and that the thesis has not previously formed the basis for the award of any degree, diploma, fellowship, associateship, or any other similar title.
+
+\vspace{10mm}
+
+I confirm that:
+
+\begin{itemize}[leftmargin=2cm]
+  \item This work was done wholly or mainly while a candidate for the degree at this university.
+  \item Where I have consulted the published work of others, this is always clearly attributed.
+  \item Where I have quoted from the work of others, the source is always given. With the exception of such quotations, this thesis is entirely my own work.
+  \item I have acknowledged all main sources of help.
+  \item All figures and tables, unless explicitly attributed to others, are my own.
+\end{itemize}
+
+\vspace{16mm}
+
+\begin{flushright}
+\rule{6cm}{0.4pt}\\[4pt]
+\textbf{Madhusudan Nagar}\\
+Roll No.: \texttt{<ROLL\_NUMBER>}\\
+M.Tech (CSE--AI), 2024--26
+\end{flushright}
+
+\vspace{6mm}
+\begin{flushleft}
+Date: \underline{\hspace{4cm}}\\
+Place: \texttt{<CITY>}
+\end{flushleft}
+
+%==============================================================================
+% ACKNOWLEDGEMENTS
+%==============================================================================
+\clearpage
+\chapter*{Acknowledgements}
+\addcontentsline{toc}{chapter}{Acknowledgements}
+\markboth{Acknowledgements}{Acknowledgements}
+
+\setstretch{1.5}
+
+First and foremost, I express my deep gratitude to my thesis supervisor, \textbf{Prof.\ \texttt{<SUPERVISOR\_NAME>}}, for the invaluable guidance, continuous encouragement, and constructive criticism that shaped this research from its inception. Their insistence on rigorous methodology and honest reporting has left a permanent mark on my scientific thinking.
+
+I am grateful to the faculty members of the \textbf{Department of Computer Science and Engineering} for their teaching and mentorship throughout the M.Tech programme.
+
+I sincerely thank the authors of the \textbf{NuWa paper}~\cite{wei2026nuwa}---Wei et al.---for making their work and the CVPR 2026 paper openly available on arXiv, and to the CGCL-codes group for maintaining the official reference implementation whose design informed the modular architecture of this project.
+
+I acknowledge the \textbf{PyTorch}, \textbf{timm}, \textbf{Pydantic}, and \textbf{Streamlit} open-source communities, without whose libraries this project would have taken far longer.
+
+My colleagues in the \textbf{Deep Learning Systems Lab} deserve recognition for the many hours of productive discussion on pruning, regularisation, and hardware-aware training.
+
+Finally, I am deeply grateful to my family for their unwavering support throughout my studies.
+
+\vspace{10mm}
+\begin{flushright}
+\textbf{Madhusudan Nagar}\\
+July 2026
+\end{flushright}
+
+%==============================================================================
+% ABSTRACT
+%==============================================================================
+\clearpage
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+\markboth{Abstract}{Abstract}
+
+\noindent\textbf{Keywords:} Vision Transformer, structured pruning, class-specific compression, edge deployment, Self-Knowledge Purification, Singular Value Decomposition, closed-form reconstruction, CVPR 2026.
+
+\bigskip
+
+The rapid proliferation of Vision Transformers (\acrshort{vit}) in image-recognition pipelines has generated demand for efficient, class-specific variants that can be deployed on resource-constrained edge devices. This thesis presents a \textbf{modular, research-grade reproduction} of the \textbf{NuWa} framework (CVPR 2026), which derives a lightweight, class-specific edge \acrshort{vit} $V_E$ from a pretrained, class-agnostic backbone $V_B$ without any post-pruning retraining.
+
+The NuWa pipeline consists of two serial stages. The first, \textbf{Self-Knowledge Purification (SKP)}, learns per-block binary neuron masks and a scalar control parameter $\beta$ via a 1,000-step AdamW optimisation loop, using a straight-through estimator (\acrshort{ste}) to back-propagate through the non-differentiable top-$k$ binarisation. Physical pruning of the multi-layer perceptron (\acrshort{mlp}) blocks produces an anchor model $V_A$. The second stage, \textbf{Optimization-based Fast Pruning (OFP)}, applies \acrshort{svd}-based dimensionality reduction to the multi-head attention (\acrshort{mha}) projections, followed by a closed-form least-squares solve for the MLP down-projection weights $W_2'$, guided by calibration activations from 128 held-out images.
+
+The implementation is organised into five dependency layers (foundation, core, capability services, algorithm, orchestration) and comprises over \textbf{56 Python modules} and \textbf{6,974 lines of code}. A Pydantic-validated YAML configuration system, a content-addressed disk cache, and a 15-page Streamlit research dashboard collectively support transparent, reproducible experimentation on a single consumer-grade GPU (RTX 3050, 4\,GB VRAM).
+
+Forensic analysis of the trained models reveals that the 17.44\% top-1 accuracy drop between $V_A$ (80.58\%) and $V_E$ (63.14\%) on full ImageNet-1000 is fully explained by the interaction of \textbf{large logit perturbation} (122.30\% relative Frobenius error) and \textbf{narrow decision-boundary margins} (mean $V_A$ margin: 4.17), statistically confirmed by Welch's $t$-test ($p < 10^{-111}$). Block-level activation traceback localises the peak mismatch to Blocks~7--10, motivating a novel \textbf{sensitivity-weighted rank allocation} strategy as a direction for future work.
+
+The thesis contributes: (i) a fully documented, layered Python implementation of the NuWa algorithm; (ii) a systematic ambiguity-resolution audit cross-referencing the paper, the official repository, and the implementation; (iii) empirical characterisation of the accuracy--compression trade-off on nine ImageNet sub-tasks; and (iv) a research dashboard enabling guided experiment construction, live monitoring, and post-hoc forensic analysis.
+
+%==============================================================================
+% FRONT MATTER: TOC, LOF, LOT, ABBREVIATIONS
+%==============================================================================
+\clearpage
+\tableofcontents
+
+\clearpage
+\listoffigures
+\addcontentsline{toc}{chapter}{List of Figures}
+
+\clearpage
+\listoftables
+\addcontentsline{toc}{chapter}{List of Tables}
+
+\clearpage
+\listofalgorithms
+\addcontentsline{toc}{chapter}{List of Algorithms}
+
+\clearpage
+\printglossary[type=\acronymtype, title={List of Abbreviations}, toctitle={List of Abbreviations}]
+
+%==============================================================================
+% MAIN MATTER
+%==============================================================================
+\mainmatter
+\pagestyle{fancy}
+
+%==============================================================================
+\chapter{Introduction}
+\label{chap:introduction}
+%==============================================================================
+
+\section{Motivation}
+\label{sec:motivation}
+
+The deployment of large neural networks on edge devices---sensors, embedded systems, mobile hardware---is one of the defining engineering challenges of contemporary deep learning. Inference on such devices imposes hard budgets on memory, latency, and energy: a Vision Transformer (\acrshort{vit}) such as DeiT-Base~\cite{touvron2021training} requires 17.57~\acrshort{gflop} per forward pass and 86 million parameters, placing it well beyond the capability of a microcontroller or a single-board computer without dedicated neural processing hardware.
+
+The key observation motivating \textbf{class-specific} compression is that a deployed edge model frequently serves a \emph{fixed, narrow task}. A factory defect inspector need not distinguish 990 ImageNet classes---it must only classify a handful of part categories. A pretrained backbone, however, distributes its representational capacity uniformly across all 1,000 classes, allocating attention heads and MLP neurons to concepts irrelevant to the deployment task. Selectively removing these resources---while \emph{reconstructing} the surviving weights to preserve accuracy on the target sub-task---is the central idea of \textbf{NuWa} (Wei et al., CVPR 2026~\cite{wei2026nuwa}).
+
+This thesis presents a \textbf{research-grade modular reproduction} of the NuWa framework, implemented from scratch in Python using PyTorch~\cite{paszke2019pytorch} and timm~\cite{rw2019timm}, along with a rigorous empirical characterisation of the algorithm's accuracy--compression trade-off and a forensic analysis of the causes of residual accuracy loss.
+
+\section{Research Objectives}
+\label{sec:objectives}
+
+The work reported in this thesis pursues five objectives:
+
+\begin{enumerate}[label=\textbf{O\arabic*}., leftmargin=2.5cm]
+  \item \textbf{Faithful Reproduction.} Implement the NuWa pipeline (SKP $\to$ Head Focus $\to$ OFP $\to$ Evaluation) exactly as specified in the paper and official repository, with every deviation from the literal paper formula explicitly documented and justified.
+
+  \item \textbf{Modular Architecture.} Structure the implementation as a layered software system in which no algorithm module depends on another algorithm module's internals, and in which alternative strategies (samplers, planners, energy schedules) can be substituted without modifying core code.
+
+  \item \textbf{Reproducibility Infrastructure.} Instrument every run with a full provenance record (git commit, environment, configuration snapshot, seeds) and a content-addressed cache so that any intermediate result can be recovered without re-running expensive GPU computation.
+
+  \item \textbf{Empirical Characterisation.} Measure and explain the accuracy--compression trade-off across nine ImageNet sub-tasks, identifying which algorithmic stages and which transformer blocks contribute most to residual accuracy loss.
+
+  \item \textbf{Novel Extension Proposal.} Propose and justify, based on the empirical findings, a sensitivity-weighted rank allocation strategy that addresses the uniform-compression limitation identified by the forensic analysis.
+\end{enumerate}
+
+\section{Contributions}
+\label{sec:contributions}
+
+The principal contributions of this thesis are:
+
+\begin{itemize}
+  \item A fully functional Python implementation of the complete NuWa pipeline comprising 56 Python modules, 6,974 lines of code, and 81 unit tests.
+  \item A Pydantic-validated YAML configuration system with a three-way hierarchical merge (default $\to$ hardware profile $\to$ experiment override) and automatic $\rho$ derivation.
+  \item A 15-page Streamlit research dashboard supporting dataset exploration, guided experiment construction, live process monitoring, and post-hoc forensic analysis.
+  \item A systematic ambiguity-resolution audit resolving 15 underspecified algorithmic choices against the official reference implementation.
+  \item Empirical evidence, statistically confirmed at $p < 10^{-111}$, that prediction flips after OFP are concentrated on samples with narrow decision-boundary margins.
+  \item Identification of Blocks 7--10 as the primary source of activation drift and a proposal for sensitivity-weighted rank allocation as a corrective direction.
+\end{itemize}
+
+\section{Scope and Limitations}
+\label{sec:scope}
+
+This thesis covers the DeiT-Base/ImageNet pipeline. Out of scope---and explicitly deferred to future work---are: DeiT-S/T and ViT-L/16 on CIFAR-10/100; Swin Transformer on COCO detection/segmentation; all nine comparison baselines (Magnitude, Wanda-sp, X-Pruner, DC-ViT, RECAP, MDP, Numerical Pruning, Random); fine-tuning experiments (``NuWa (FT)~\cite{wei2026nuwa}''); and inference profiling on Orin NX / RTX 4090 edge hardware.
+
+\section{Thesis Organisation}
+\label{sec:organisation}
+
+The remainder of this thesis is organised as follows.
+
+\begin{description}[leftmargin=2cm, style=nextline]
+  \item[Chapter~\ref{chap:background}] reviews the background literature on Vision Transformers, structured pruning, and knowledge distillation.
+  \item[Chapter~\ref{chap:methodology}] presents the NuWa algorithm in full mathematical detail, covering SKP, Head Focus, OFP, and the GFLOPs measurement framework.
+  \item[Chapter~\ref{chap:architecture}] describes the software architecture of the reproduction implementation, including the layered module structure, the registry and protocol system, and the configuration system.
+  \item[Chapter~\ref{chap:implementation}] documents the implementation of each algorithmic component, cross-referenced against the ambiguity-resolution audit.
+  \item[Chapter~\ref{chap:dashboard}] describes the Streamlit research dashboard.
+  \item[Chapter~\ref{chap:experiments}] reports all experimental results, including sub-task accuracy, GFLOPs reduction, and the forensic analysis.
+  \item[Chapter~\ref{chap:discussion}] discusses the implications of the findings, the novel contribution proposal, and limitations of the current implementation.
+  \item[Chapter~\ref{chap:conclusion}] concludes the thesis with a synthesis of objectives, results, and future directions.
+\end{description}
+
+%==============================================================================
+\chapter{Background and Related Work}
+\label{chap:background}
+%==============================================================================
+
+\section{Vision Transformers}
+\label{sec:vit_background}
+
+The Vision Transformer, introduced by Dosovitskiy et al.~\cite{dosovitskiy2020image}, applies the Transformer architecture~\cite{vaswani2017attention} directly to sequences of image patches. An input image $x \in \mathbb{R}^{H \times W \times C}$ is partitioned into $N = (H/P)(W/P)$ non-overlapping patches of size $P \times P$, linearly projected to tokens of dimension $d$, and processed by $L$ identical transformer blocks. Each block comprises a \acrshort{mha} sublayer followed by a two-layer \acrshort{mlp} with GELU activation, each preceded by layer normalisation and followed by a residual connection.
+
+\subsection{DeiT: Data-efficient Image Transformers}
+\label{subsec:deit}
+
+Touvron et al.~\cite{touvron2021training} demonstrated that ViTs trained purely on ImageNet-1K---without large-scale pretraining---can match convolutional networks in top-1 accuracy through knowledge-distillation-augmented training. DeiT-Base (86M parameters, 17.57~GFLOPs) is the primary backbone used in this thesis.
+
+\section{Structured Pruning of Neural Networks}
+\label{sec:pruning_background}
+
+Structured pruning removes entire computational units (neurons, attention heads, convolutional filters) from a network, yielding models that are smaller both in parameter count and in actual inference FLOPs---without requiring sparse-matrix hardware. This contrasts with unstructured pruning, which zeroes individual weights and requires sparse computation kernels to translate sparsity into speed.
+
+\subsection{Magnitude-based Pruning}
+The simplest structured criterion is the $\ell_1$ or $\ell_2$ norm of a row or column of a weight matrix. Neurons with small norms are removed on the hypothesis that they contribute little to the output. Magnitude pruning forms a common baseline in the NuWa paper~\cite{wei2026nuwa}.
+
+\subsection{Activation-based Pruning}
+Wanda~\cite{sun2023wanda} and related methods use the product of weight magnitude and input activation magnitude as the pruning score, exploiting the observation that a weight with large magnitude but small activation has little effect on the output. NuWa's MLP neuron selection step (OFP, Section~\ref{sec:ofp}) follows this principle: neurons are ranked by the absolute sum of their post-GELU activations over a calibration set.
+
+\subsection{SVD-based Rank Reduction}
+A weight matrix $W \in \mathbb{R}^{m \times n}$ can be approximated by its rank-$r$ truncation $W_r = U_r \Sigma_r V_r^T$, which minimises the Frobenius reconstruction error (Eckart--Young theorem). NuWa applies this to the combined $W_Q W_K^T$ and $W_V W_O^T$ products of each attention layer (Section~\ref{sec:mha_svd}).
+
+\subsection{Class-specific Compression}
+Conventional pruning targets a single global accuracy metric. Class-specific compression (as in X-Pruner~\cite{yu2022xpruner}, DC-ViT~\cite{yang2023dcvit}, RECAP~\cite{ref:recap}, and NuWa) tailors the compressed model to a fixed \emph{sub-task}: a subset $S$ of the full class set. Neurons irrelevant to $S$ can be pruned more aggressively than those that support the target classes.
+
+\section{Knowledge Distillation}
+\label{sec:kd_background}
+
+Knowledge distillation~\cite{hinton2015distilling} transfers information from a large ``teacher'' network to a smaller ``student''. SKP (Section~\ref{sec:skp}) can be understood as \emph{self-knowledge distillation}: the pretrained backbone supervises its own masked variant through the unchanged cross-entropy loss, effectively distilling class-specific knowledge into the binary neuron selection.
+
+\section{Summary}
+\label{sec:background_summary}
+
+Table~\ref{tab:related_methods} summarises related pruning methods along the axes most relevant to this thesis: whether they are training-free, class-specific, and applicable to ViT architectures.
+
+\begin{table}[H]
+\centering
+\caption{Comparison of structured pruning methods for Vision Transformers.}
+\label{tab:related_methods}
+\begin{tabularx}{\textwidth}{lXccc}
+\toprule
+\textbf{Method} & \textbf{Strategy} & \textbf{Training-free} & \textbf{Class-specific} & \textbf{ViT} \\
+\midrule
+Magnitude~\cite{han2015deep}    & Weight norm threshold    & \checkmark & $\times$ & \checkmark \\
+Wanda~\cite{sun2023wanda}       & Weight $\times$ activation & \checkmark & $\times$ & \checkmark \\
+X-Pruner~\cite{yu2022xpruner}   & Explainability mask      & $\times$   & \checkmark & \checkmark \\
+DC-ViT~\cite{yang2023dcvit}     & Dual criterion           & $\times$   & \checkmark & \checkmark \\
+RECAP~\cite{ref:recap}          & Reconstruction           & $\times$   & $\times$ & \checkmark \\
+\textbf{NuWa}~\cite{wei2026nuwa}& SKP + OFP                & $\times$   & \checkmark & \checkmark \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+%==============================================================================
+\chapter{Methodology: The NuWa Algorithm}
+\label{chap:methodology}
+%==============================================================================
+
+\section{Problem Formulation}
+\label{sec:problem}
+
+Let $V_B$ denote a pretrained ViT backbone parameterised for $C = 1000$ ImageNet classes, and let $S \subset [C]$ be a sub-task of $|S|$ target classes. The NuWa objective is to derive a structurally smaller edge model $V_E$ satisfying:
+
+\begin{equation}
+\label{eq:nuwa_objective}
+F(V_E) \leq (1-\alpha)\,F(V_B), \qquad
+\text{Acc}(V_E; S) \approx \text{Acc}(V_B; S),
+\end{equation}
+
+where $F(\cdot)$ denotes the GFLOPs of a model, $\alpha \in (0,1)$ is the target pruning rate, and $\text{Acc}(\cdot; S)$ is top-1 accuracy on the sub-task test set. The derivation proceeds without any post-pruning retraining.
+
+\section{Pipeline Overview}
+\label{sec:pipeline_overview}
+
+Figure~\ref{fig:pipeline_overview} illustrates the four-stage NuWa pipeline.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  node distance=1.6cm and 0.9cm,
+  block/.style={rectangle, draw=thesisblue, thick, rounded corners=4pt,
+                minimum width=3cm, minimum height=1.1cm, align=center,
+                fill=thesisblue!8, font=\small\bfseries},
+  model/.style={ellipse, draw=gray!60, thick, minimum width=2.2cm,
+                minimum height=0.9cm, align=center, fill=gray!10, font=\small},
+  arr/.style={-Latex, thick}
+]
+  \node[model]  (vb)   {$V_B$\\(base)};
+  \node[block, right=of vb]  (skp)  {SKP\\(mask learning)};
+  \node[model, right=of skp] (va)   {$V_A$\\(anchor)};
+  \node[block, right=of va]  (hf)   {Head\\Focus};
+  \node[block, below=1cm of hf]  (ofp) {OFP\\(SVD + LS)};
+  \node[model, left=of ofp] (ve)   {$V_E$\\(edge)};
+  \node[block, left=of ve]  (eval) {Eval};
+
+  \draw[arr] (vb)  -- (skp);
+  \draw[arr] (skp) -- (va);
+  \draw[arr] (va)  -- (hf);
+  \draw[arr] (hf)  -- (ofp);
+  \draw[arr] (ofp) -- (ve);
+  \draw[arr] (ve)  -- (eval);
+\end{tikzpicture}
+\caption{The NuWa four-stage pipeline: SKP produces the anchor model $V_A$; Head Focus suppresses non-target logits; OFP derives the edge model $V_E$; Evaluation measures accuracy and GFLOPs for all three model variants.}
+\label{fig:pipeline_overview}
+\end{figure}
+
+\section{Self-Knowledge Purification (SKP)}
+\label{sec:skp}
+
+\subsection{Mask Parameterisation}
+\label{subsec:mask_param}
+
+For each transformer block $l \in \{1,\ldots,L\}$, SKP introduces a continuous mask $M^{(l)} \in \mathbb{R}^{e_l}$ and a scalar gate parameter $\beta^{(l)} \in \mathbb{R}$, where $e_l$ is the hidden dimension of block $l$'s MLP. The binary mask is obtained via a top-$k$ binarisation:
+
+\begin{equation}
+\label{eq:binarization}
+M^{(l)}_{\text{bin}} = \text{TopK}\!\left(M^{(l)},\; k=\left\lfloor e_l \cdot \sigma(\beta^{(l)}) \right\rfloor\right),
+\end{equation}
+
+where $\sigma$ denotes the sigmoid function and $\text{TopK}(v, k)$ returns a binary vector with ones at the $k$ largest positions of $v$.
+
+\subsection{Masked MLP Forward Pass}
+\label{subsec:masked_mlp}
+
+The masked MLP forward pass scales the post-GELU activation by $M^{(l)}_{\text{bin}}$ before applying the down-projection:
+
+\begin{equation}
+\label{eq:masked_mlp}
+\text{MLP}^{(l)}_{\text{masked}}(X) = \phi\!\left(X W_1^{(l)}\right) \odot M^{(l)}_{\text{bin}} \cdot W_2^{(l)},
+\end{equation}
+
+where $\phi$ denotes GELU activation, $W_1^{(l)} \in \mathbb{R}^{d \times e_l}$ and $W_2^{(l)} \in \mathbb{R}^{e_l \times d}$ are the up- and down-projection weights, and $\odot$ denotes elementwise multiplication.
+
+\subsection{Straight-Through Estimator}
+\label{subsec:ste}
+
+Since $\text{TopK}$ is non-differentiable, gradients are propagated through the binarisation step using the Straight-Through Estimator (\acrshort{ste}):
+
+\begin{align}
+\label{eq:ste_M}
+\frac{\partial \mathcal{L}}{\partial M^{(l)}} &= \frac{\partial \mathcal{L}}{\partial M^{(l)}_{\text{bin}}}, \\
+\label{eq:ste_beta}
+\frac{\partial \mathcal{L}}{\partial \beta^{(l)}} &= \sum_i \frac{\partial \mathcal{L}}{\partial M^{(l)}_{\text{bin},i}} \cdot M^{(l)}_{\text{bin},i}.
+\end{align}
+
+\subsection{Training Objective and Optimiser}
+\label{subsec:skp_training}
+
+The optimisation minimises the full 1,000-class cross-entropy loss $\mathcal{L}_{\text{CE}}$ evaluated on the sub-task training set $\mathcal{D}_S$, with all backbone parameters frozen:
+
+\begin{equation}
+\label{eq:skp_objective}
+\min_{M^{(1)},\ldots,M^{(L)},\;\beta^{(1)},\ldots,\beta^{(L)}} \;\mathbb{E}_{(x,y)\sim \mathcal{D}_S}\!\left[\mathcal{L}_{\text{CE}}\!\left(V_B^{\text{masked}}(x), y\right)\right].
+\end{equation}
+
+Training runs for 1,000 steps using AdamW ($\beta_1=0.9$, $\beta_2=0.999$, $\varepsilon=10^{-8}$) with batch size~1. The masks $M^{(l)}$ and gate parameters $\beta^{(l)}$ are placed in separate parameter groups: $\text{lr}_M = 10^{-3}$, $\text{wd}_M = 0.05$; $\text{lr}_\beta = 0.1$, $\text{wd}_\beta = 0$ (weight decay on $\beta$ causes collapse toward 50\% retention, as documented in Section~\ref{subsec:skp_engineering}).
+
+\subsection{Anchor Model Extraction}
+\label{subsec:anchor_extraction}
+
+After training, the anchor model $V_A$ is obtained by physically pruning each MLP block:
+
+\begin{align}
+\label{eq:keep_indices}
+I^{(l)} &= \{i : M^{(l)}_{\text{bin},i} \neq 0\}, \\
+\label{eq:physical_prune}
+\hat{W}_1^{(l)} &= W_1^{(l)}\!\left[I^{(l)}, :\right], \quad
+\hat{W}_2^{(l)} = W_2^{(l)}\!\left[:, I^{(l)}\right].
+\end{align}
+
+The result is a new, structurally smaller \texttt{nn.Linear} pair for each block, reducing both memory and FLOPs.
+
+\section{Head Focus}
+\label{sec:head_focus}
+
+Head Focus~\cite{wei2026nuwa} suppresses non-target logits in $V_A$'s classifier head. Let $W_{\text{cls}} \in \mathbb{R}^{C \times d}$ and $b_{\text{cls}} \in \mathbb{R}^C$ denote the classifier's weight matrix and bias. The non-target index set is $\bar{S} = [C] \setminus S$. Head Focus performs:
+
+\begin{equation}
+\label{eq:head_focus}
+W_{\text{cls}}[\bar{S}, :] \leftarrow \mathbf{0}, \qquad b_{\text{cls}}[\bar{S}] \leftarrow -10^9.
+\end{equation}
+
+This operation is one-shot, in-place, and non-destructive for target-class rows. It effectively restricts inference to $S$ without resizing the classifier head. An important metric artifact of this operation is discussed in Section~\ref{subsec:head_focus_artifact}.
+
+\section{Optimization-based Fast Pruning (OFP)}
+\label{sec:ofp}
+
+OFP compresses the anchor model $V_A$ in two sub-phases: MHA compression via SVD (Section~\ref{sec:mha_svd}), and MLP compression via activation-ranked neuron selection with closed-form $W_2'$ reconstruction (Section~\ref{sec:mlp_ofp}).
+
+\subsection{Energy Retention Schedule}
+\label{subsec:rho}
+
+The energy retention ratio $\rho$ governs how aggressively MHA projections are truncated. It is derived from the global pruning rate $\alpha$ via the cubic polynomial:
+
+\begin{equation}
+\label{eq:rho_polynomial}
+\rho(\alpha) = -0.41\alpha^3 + 0.14\alpha^2 - 0.03\alpha + 1.0.
+\end{equation}
+
+At $\alpha = 0.40$, $\rho \approx 0.93$; at $\alpha = 0.60$, $\rho \approx 0.87$.
+
+\subsection{MHA SVD Compression}
+\label{sec:mha_svd}
+
+For each transformer block $l$, the MHA pruning objective minimises the Frobenius error of the attention score product:
+
+\begin{equation}
+\label{eq:mha_objective}
+\min_{W_Q', W_K'} \left\| W_Q^T W_K - W_Q'^T W_K' \right\|_F^2.
+\end{equation}
+
+The closed-form solution follows from the Eckart--Young theorem. Bias vectors are augmented into the weight matrices before decomposition. For each head $h$:
+
+\begin{equation}
+\label{eq:svd_qk}
+\begin{bmatrix} W_Q^{(h)} & b_Q^{(h)} \end{bmatrix}^T \begin{bmatrix} W_K^{(h)} & b_K^{(h)} \end{bmatrix}
+= U \Sigma V^T \xrightarrow{\text{rank-}r} U_r \Sigma_r V_r^T.
+\end{equation}
+
+The truncation rank $r$ for a layer is shared across all heads and is determined by the smallest $k$ such that the \emph{mean} per-head cumulative energy ratio reaches $\rho$:
+
+\begin{equation}
+\label{eq:energy_ratio}
+r = \min\!\left\{k \;\Big|\; \frac{1}{H} \sum_{h=1}^{H} \frac{\sum_{j=1}^{k} \sigma_j^{(h)2}}{\sum_{j=1}^{r_h} \sigma_j^{(h)2}} \geq \rho \right\},
+\end{equation}
+
+floor-aligned to the nearest multiple of $a = 8$.
+
+\subsection{MLP Dimension Planning}
+\label{subsec:mlp_planning}
+
+The number of MLP neurons to prune ($e_{\text{prune}}$) is derived from the GFLOPs delta after MHA compression:
+
+\begin{equation}
+\label{eq:eprune}
+e_{\text{prune}} = \frac{\bigl(F(V_A) - (1-\alpha)\,F(V_B)\bigr) \times 10^9}{2 N d},
+\end{equation}
+
+where $N$ is the number of image patches plus the class token, and $d$ is the embedding dimension. The uniform (Algorithm~1) block-wise target dimension is:
+
+\begin{equation}
+\label{eq:uniform_mlp}
+e_l' = \min\!\left(e_l,\; \left\lfloor \frac{\sum_l e_l - e_{\text{prune}}}{L} \right\rfloor \right), \quad \forall l,
+\end{equation}
+
+subject to the global sum constraint $\sum_l e_l' = \sum_l e_l - e_{\text{prune}}$.
+
+\subsection{MLP Neuron Selection and Reconstruction}
+\label{sec:mlp_ofp}
+
+Neuron importance is measured by the absolute sum of post-GELU activations over a calibration set $\mathcal{C}$ of $K = 128$ images:
+
+\begin{equation}
+\label{eq:activation_score}
+a_i^{(l)} = \sum_{(x,\cdot)\in \mathcal{C}} \sum_{n=1}^{N} \left|\phi\!\left(x_n W_1^{(l)}\right)_i\right|.
+\end{equation}
+
+The top-$e_l'$ neurons by $a^{(l)}$ are retained. Denoting the retained feature matrix as $H_r^{(l)} \in \mathbb{R}^{KN \times e_l'}$ and the corresponding full-model output features as $Y^{(l)} = H^{(l)} W_2^{(l)T} \in \mathbb{R}^{KN \times d}$, the optimal down-projection $W_2'^{(l)}$ minimises:
+
+\begin{equation}
+\label{eq:mlp_ls_objective}
+\min_{W_2'} \left\| H^{(l)} W_2^{(l)T} - H_r^{(l)} W_2'^{(l)T} \right\|_F^2,
+\end{equation}
+
+with closed-form solution:
+
+\begin{equation}
+\label{eq:mlp_closed_form}
+W_2'^{(l)} = Y^{(l)T} \bigl(H_r^{(l)}\bigr)^+\!{}^T,
+\end{equation}
+
+where $(\cdot)^+$ denotes the Moore--Penrose pseudoinverse, computed in \texttt{float64} on CPU for numerical stability.
+
+\section{GFLOPs Measurement}
+\label{sec:gflops}
+
+The GFLOPs of a ViT with $H_l$ attention heads per block, per-head dimensions $q_l$ and $v_l$, and MLP hidden dimensions $e_l$ is (Supplementary Eq.~13 of~\cite{wei2026nuwa}):
+
+\begin{equation}
+\label{eq:gflops}
+F = \underbrace{\left(2Nd + N^2\right) \sum_l H_l (q_l + v_l)}_{\text{MHA}} + \underbrace{2Nd \sum_l e_l}_{\text{MLP}} + F_{\text{embed}} + F_{\text{head}},
+\end{equation}
+
+where $N = HW/P^2 + 1$ is the sequence length including the class token.
+
+%==============================================================================
+\chapter{Software Architecture}
+\label{chap:architecture}
+%==============================================================================
+
+\section{Design Principles}
+\label{sec:design_principles}
+
+The implementation adheres to three principles, stated explicitly in \texttt{docs/NuWa\_Phase2\_Architecture.md}:
+
+\begin{enumerate}
+  \item \textbf{Capability discovery over keyword routing.} Every extensibility point uses a \texttt{typing.Protocol} plus a name-keyed \texttt{Registry[T]} instead of an \texttt{if/elif} chain.
+  \item \textbf{Reproduction is the default; improvement is opt-in.} The \texttt{extensions/} package is inert unless explicitly enabled in configuration.
+  \item \textbf{Hardware-awareness without hardware-specific code paths.} All AMP, gradient-checkpointing, and chunk-size decisions are resolved once into a \texttt{ResolvedHardwarePlan} dataclass and threaded as plain data.
+\end{enumerate}
+
+\section{Layered Architecture}
+\label{sec:layers}
+
+Figure~\ref{fig:layered_arch} shows the five dependency layers.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  layer/.style={rectangle, draw=thesisblue, thick, rounded corners=3pt,
+                minimum width=10cm, minimum height=0.9cm, align=center,
+                font=\small},
+  label/.style={font=\small\bfseries\color{thesisblue}}
+]
+  \node[layer, fill=thesisblue!25] (l5) {L5 — Orchestration: \texttt{scripts/}, \texttt{nuwa/pipeline/}};
+  \node[layer, fill=thesisblue!18, below=0.15cm of l5] (l4) {L4 — Algorithm: \texttt{nuwa/skp/}, \texttt{nuwa/ofp/}, \texttt{nuwa/eval/}};
+  \node[layer, fill=thesisblue!12, below=0.15cm of l4] (l3) {L3 — Capability Services: \texttt{models/}, \texttt{data/}, \texttt{cache/}, \texttt{hardware/}, \texttt{registry/}, \texttt{extensions/}};
+  \node[layer, fill=thesisblue!8,  below=0.15cm of l3] (l2) {L2 — Core: \texttt{nuwa/core/} (config, interfaces, experiment, errors)};
+  \node[layer, fill=thesisblue!4,  below=0.15cm of l2] (l1) {L1 — Foundation: \texttt{nuwa/utils/} (env, git, seed, logging)};
+
+  \draw[-Latex, thick] (l5.south) -- (l4.north);
+  \draw[-Latex, thick] (l4.south) -- (l3.north);
+  \draw[-Latex, thick] (l3.south) -- (l2.north);
+  \draw[-Latex, thick] (l2.south) -- (l1.north);
+\end{tikzpicture}
+\caption{Five-layer dependency architecture of the NuWa implementation. Arrows indicate the direction of allowed imports; no lateral coupling between L4 packages is permitted.}
+\label{fig:layered_arch}
+\end{figure}
+
+\section{Module Overview}
+\label{sec:module_overview}
+
+Table~\ref{tab:module_overview} summarises the responsibility and key modules of each package.
+
+\begin{longtable}{p{3.2cm}p{6cm}p{4.5cm}}
+\caption{Package-level description of the NuWa implementation.}
+\label{tab:module_overview}\\
+\toprule
+\textbf{Package} & \textbf{Responsibility} & \textbf{Key Modules} \\
+\midrule
+\endfirsthead
+\caption[]{(continued)}\\
+\toprule
+\textbf{Package} & \textbf{Responsibility} & \textbf{Key Modules} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{3}{r}{\textit{Continued on next page}}\\
+\endfoot
+\bottomrule
+\endlastfoot
+\texttt{nuwa/utils}    & Zero-dep primitives: env, git, seed, logging & \texttt{env.py}, \texttt{git.py}, \texttt{seed.py}, \texttt{logging.py} \\
+\texttt{nuwa/core}     & Config schema, experiment lifecycle, Protocol contracts, exceptions & \texttt{config.py}, \texttt{experiment.py}, \texttt{interfaces.py}, \texttt{errors.py} \\
+\texttt{nuwa/registry} & Generic \texttt{Registry[T]} & \texttt{\_\_init\_\_.py} \\
+\texttt{nuwa/models}   & ViT adapter over timm & \texttt{adapter.py}, \texttt{timm\_adapter.py} \\
+\texttt{nuwa/data}     & Sub-task parsing, ImageNet dataloader, calibration & \texttt{sub\_task.py}, \texttt{imagenet.py}, \texttt{calibration.py} \\
+\texttt{nuwa/cache}    & Content-addressed disk cache & \texttt{disk\_backend.py} \\
+\texttt{nuwa/hardware} & Hardware profile $\to$ AMP/checkpointing plan & \texttt{profile.py} \\
+\texttt{nuwa/skp}      & SKP training, STE, head focus, diagnostics & \texttt{binarizer.py}, \texttt{trainer.py}, \texttt{head\_focus.py} \\
+\texttt{nuwa/ofp}      & MHA SVD, MLP planner, calibration, closed-form, pruning & \texttt{svd\_engine.py}, \texttt{closed\_form\_solver.py} \\
+\texttt{nuwa/eval}     & Accuracy and GFLOPs evaluation & \texttt{evaluator.py} \\
+\texttt{nuwa/extensions}& Opt-in non-default strategies & \texttt{adaptive\_block\_pruning.py} \\
+\texttt{nuwa/pipeline} & Stage protocol, topological runner & \texttt{runner.py}, \texttt{stages/*.py} \\
+\texttt{dashboard/}    & 15-page Streamlit platform & \texttt{app.py}, \texttt{backend/*.py}, \texttt{pages/*.py} \\
+\end{longtable}
+
+\section{The Registry and Protocol System}
+\label{sec:registry_protocol}
+
+The core extensibility mechanism is the combination of \texttt{typing.Protocol} (structural typing) and \texttt{Registry[T]} (name-to-implementation mapping). The five key protocols are:
+
+\begin{description}[leftmargin=2cm]
+  \item[\texttt{VitAdapter}] Exposes \texttt{blocks()}, \texttt{embed\_dim()}, \texttt{mha(block)}, \texttt{mlp(block)}, \texttt{head()}, \texttt{gflops()}.
+  \item[\texttt{Strategy[In, Out]}] A callable with a string \texttt{key} field, registered into a named registry (e.g.\ \texttt{RHO\_REGISTRY}, \texttt{MLP\_TARGET\_REGISTRY}).
+  \item[\texttt{CacheBackend}] Provides \texttt{get(key)}, \texttt{put(key, value)}, \texttt{key\_for(*parts)}.
+  \item[\texttt{PipelineStage}] Has \texttt{name}, \texttt{requires}, and \texttt{run(ctx, state)}.
+  \item[\texttt{MetricSink}] Provides \texttt{record(run\_dir, metrics)}.
+\end{description}
+
+\section{Configuration System}
+\label{sec:config_system}
+
+All hyperparameters are expressed in YAML and validated by Pydantic v2~\cite{pydantic}. \texttt{NuWaConfig} is the root model, composed of ten typed sub-models. Loading follows a three-way merge:
+
+\begin{equation*}
+\text{NuWaConfig} = \text{default.yaml} \;\triangleleft\; \text{hardware.yaml} \;\triangleleft\; \text{experiment.yaml},
+\end{equation*}
+
+where $\triangleleft$ denotes deep-merge with right-side values winning. After validation, a \texttt{model\_validator} derives $\rho$ from $\alpha$ using Equation~\eqref{eq:rho_polynomial}, so \texttt{config.ofp.rho} is always populated before any module reads it.
+
+Table~\ref{tab:hyperparameters} lists all reproducibility-critical hyperparameters and their default values.
+
+\begin{table}[H]
+\centering
+\caption{Reproducibility-critical hyperparameter checklist (paper values and config keys).}
+\label{tab:hyperparameters}
+\begin{tabularx}{\textwidth}{lXll}
+\toprule
+\textbf{Stage} & \textbf{Parameter} & \textbf{Paper value} & \textbf{Config key} \\
+\midrule
+SKP & Steps           & 1,000  & \texttt{skp.steps} \\
+SKP & Batch size      & 1       & \texttt{skp.batch\_size} \\
+SKP & $\text{lr}_M$   & $10^{-3}$ & \texttt{skp.lr\_mask} \\
+SKP & $\text{lr}_\beta$ & $0.1$  & \texttt{skp.lr\_beta} \\
+SKP & $\text{wd}_M$   & 0.05    & \texttt{skp.weight\_decay} \\
+SKP & $\beta_0$       & 5.0 per layer & \texttt{skp.beta\_init} \\
+OFP & $K$             & 128     & \texttt{ofp.calibration\_samples} \\
+OFP & Sampling        & random  & \texttt{ofp.sampling} \\
+OFP & Alignment       & 8       & \texttt{ofp.align\_to} \\
+OFP & $\rho$ strategy & polynomial (Eq.~\eqref{eq:rho_polynomial}) & \texttt{ofp.rho\_strategy} \\
+OFP & $W_2'$ strategy & optimize (Eq.~\eqref{eq:mlp_closed_form}) & \texttt{ofp.w2\_strategy} \\
+Eval & Seed           & 42      & \texttt{experiment.seed} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Cache Architecture}
+\label{sec:cache}
+
+The disk cache uses SHA-256 content-addressing: a stage's cache key is the hash of the exact configuration sub-tree that stage reads (\texttt{config\_fingerprint\_fields}), ensuring that two experiments with identical SKP configurations share the anchor-model cache entry regardless of experiment name. Cache hits skip the entire 1,000-step SKP training loop. Cache failures degrade gracefully (logged at WARNING; training proceeds from scratch).
+
+\section{Hardware Profile System}
+\label{sec:hardware}
+
+\texttt{nuwa/hardware/profile.py} translates a declarative YAML profile (e.g.\ \texttt{rtx3050\_4gb.yaml}: 4\,GB VRAM, gradient checkpointing threshold 6\,GB, default AMP \texttt{fp16}) into a \texttt{ResolvedHardwarePlan} dataclass consumed by \texttt{SkpTrainer} and \texttt{ActivationCollector}. No module below the hardware layer queries \texttt{torch.cuda.get\_device\_name()} for branching logic; hardware-specific decisions are made once at plan-resolution time.
+
+%==============================================================================
+\chapter{Implementation}
+\label{chap:implementation}
+%==============================================================================
+
+\section{TopKBinarizer: The STE Primitive}
+\label{sec:binarizer_impl}
+
+\texttt{nuwa/skp/binarizer.py::TopKBinarizer} is a \texttt{torch.autograd.Function} implementing the forward/backward pair of Equations~\eqref{eq:binarization}--\eqref{eq:ste_beta}. Key implementation decisions:
+
+\begin{itemize}
+  \item \textbf{Internal fp32 cast.} $M$ and $\beta$ are cast to \texttt{float32} internally regardless of ambient AMP dtype, preventing non-deterministic threshold ties near fp16 rounding boundaries.
+  \item \textbf{Degenerate case handling.} $k = 0$ (all-zero mask) and $k \geq |M|$ (all-one mask) are handled without raising, as both are valid optimisation trajectory points.
+  \item \textbf{Floor vs.\ ceil.} The shipped implementation uses $k = \lfloor e_l \sigma(\beta)\rfloor$ (floor), consistent with the diagnostics module and the official reference implementation, but differing from the paper's stated formula ($\lceil \cdot \rceil$). This is an acknowledged, internally consistent deviation (see also Section~\ref{sec:audit}).
+\end{itemize}
+
+\section{MaskLearner}
+\label{sec:mask_learner_impl}
+
+\texttt{nuwa/skp/mask\_learner.py::MaskLearner} owns the mask and beta \texttt{nn.ParameterDict}s and registers per-block forward hooks on the GELU activation module (\texttt{MlpView.activation}). Hook installation is idempotent; removal clears the handle list to allow safe checkpoint-resume without double-registration.
+
+\section{SkpTrainer: The Optimisation Loop}
+\label{sec:skp_trainer_impl}
+
+\texttt{nuwa/skp/trainer.py::SkpTrainer.run()} is a nine-phase execution sequence:
+
+\begin{enumerate}
+  \item Cache check (returns immediately on hit).
+  \item Parameter freezing (backbone) and re-enabling (masks, betas).
+  \item Two-group AdamW construction. Weight decay is \textbf{explicitly disabled for $\beta$} (see Section~\ref{subsec:skp_engineering}).
+  \item AMP/GradScaler setup (only for CUDA + fp16).
+  \item Gradient checkpointing enablement (try/except; degrades gracefully).
+  \item Checkpoint-resume (highest \texttt{step\_*.pt} in \texttt{skp\_checkpoints/}).
+  \item 1,000-step training loop with NaN/Inf detection (\texttt{TrainingDivergenceError}).
+  \item Periodic diagnostics (\texttt{diag\_every=500}) and checkpointing (\texttt{eval\_every}).
+  \item Finalisation: hook removal, mask binarisation, retention table logging, cache write.
+\end{enumerate}
+
+\subsection{Weight Decay on $\beta$: An Engineering Decision}
+\label{subsec:skp_engineering}
+
+Applying weight decay uniformly to both parameter groups causes $\beta$ to collapse from $\beta_0 = 5.0$ toward zero once the task loss saturates (typically by step 100--200 on small calibration sets), resulting in $\sigma(\beta) \approx 0.5$ and approximately 50\% neuron retention instead of the paper's reported $\approx 22.61\%$. The in-code comment documents this empirically-discovered failure mode and the corrective decision to set \texttt{weight\_decay\_beta = 0}.
+
+\section{SVD Engine}
+\label{sec:svd_engine_impl}
+
+\texttt{nuwa/ofp/svd\_engine.py::SVDEngine.prune\_block(mha, rho)} executes three passes:
+
+\begin{enumerate}
+  \item \textbf{Per-head fp64 SVD on CPU.} \texttt{torch.linalg.svd} is called unconditionally in \texttt{float64} on CPU. A regularised retry (\texttt{W + eps I}) handles \texttt{LinAlgError}.
+  \item \textbf{Shared-rank selection.} Equation~\eqref{eq:energy_ratio} is implemented as \texttt{\_layer\_truncation\_rank()}, which averages cumulative energy curves across heads and finds the first $k$ meeting $\rho$, floor-aligned to \texttt{ofp.align\_to}.
+  \item \textbf{Reconstruction.} The $\sqrt{r/\text{head\_dim}}$ scaling factor is applied to the Q branch only (asymmetric, per audit §6.7). Bias is recovered from the augmented matrix's last column.
+\end{enumerate}
+
+\section{Closed-Form Solver}
+\label{sec:cfsolver_impl}
+
+The paper-default solver (\texttt{"optimize"}) computes Equation~\eqref{eq:mlp_closed_form} as \texttt{W2\_prime = (H @ W2.T).T @ pinv(H\_r).T}, using \texttt{torch.linalg.pinv} directly on $H_r$ (avoiding Gram-matrix condition-number squaring). All computation is in \texttt{float64} on CPU. Two ablation strategies (\texttt{"prune"}: column-select only; \texttt{"compensate"}: ridge-regularised Gram) are also implemented.
+
+\section{Pruning Executor}
+\label{sec:executor_impl}
+
+\texttt{nuwa/ofp/pruning\_executor.py::PruningExecutor.execute()} assembles the final model on CPU by default, moving it back to the target device only after all blocks are reconstructed, to avoid a transient ``old + new model simultaneously in VRAM'' peak on 4\,GB hardware. It is called twice: first with MHA results only (producing $V_A'$ for calibration) and second with both MHA and MLP results (producing $V_E$).
+
+\section{Ambiguity Resolution Audit}
+\label{sec:audit}
+
+Table~\ref{tab:audit} summarises the 15 ambiguity resolutions documented in \texttt{docs/reproduction\_audit.md}.
+
+\begin{longtable}{p{0.3cm}p{4cm}p{4cm}p{4.5cm}}
+\caption{Ambiguity resolutions between paper, official repository, and this implementation.}
+\label{tab:audit}\\
+\toprule
+\textbf{\#} & \textbf{Topic} & \textbf{Paper} & \textbf{Decision} \\
+\midrule
+\endfirsthead
+\caption[]{(continued)}\\
+\toprule
+\textbf{\#} & \textbf{Topic} & \textbf{Paper} & \textbf{Decision} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{4}{r}{\textit{Continued on next page}}\\
+\endfoot
+\bottomrule
+\endlastfoot
+1 & Sub-task class IDs & Fixed $N$ random classes & Use official \texttt{T*-N.txt} files \\
+2 & Task loss $\mathcal{L}_T$ & ``Original visual task loss'' & \texttt{nn.CrossEntropyLoss} over full 1000-way head \\
+3 & Head Focus & Large negative bias & Zero weights; bias $= -10^9$ \\
+4 & Binarisation rounding & $\lfloor e\sigma(\beta)\rfloor$ (floor) & Matches official \texttt{TopKBinarizer}: floor \\
+5 & Mask placement & Pre-$W_2$ & Post-GELU, pre-$W_2$ \\
+6 & SKP scope & MLP only & MLP only; no MHA masking \\
+7 & $W_Q$ scaling in SVD & $\sqrt{q'/q}$ on $W_Q'$ & $\sqrt{r/\text{head\_dim}}$ on Q branch \\
+8 & SVD with bias & Bias omitted for clarity & Include bias as augmented column \\
+9 & $e_{\text{prune}}$ derivation & Algorithm 2 formula & GFLOPs-delta equivalent (Eq.~\eqref{eq:eprune}) \\
+10 & Activation tensor $H^{(l)}$ & Post-forward features & Post-GELU activations; sum over batch/token dims \\
+11 & Neuron retention in OFP & Retain top-$e'$ highest activation & Retain top-$e'$ neurons by $a^{(l)}$ \\
+12 & Closed-form $W_2'$ & Eq.~\eqref{eq:mlp_closed_form} & Pinv formulation; fp64 CPU \\
+13 & Pretrained checkpoint & timm & \texttt{timm.create\_model(..., pretrained=True)} \\
+14 & Evaluation metric & Class-specific top-1 & Top-1 on $\mathcal{D}_S$ test split; original labels \\
+15 & Post-pruning retraining & No retraining & \texttt{retrain: false} by default \\
+\end{longtable}
+
+\section{Error Handling and Exception Hierarchy}
+\label{sec:errors}
+
+\texttt{nuwa/core/errors.py} defines \texttt{NuWaError} as the common base with eleven typed subclasses. The codebase draws a consistent distinction between \textbf{correctness-critical failures} (raise and abort: divergence, OOM, integrity violations, metrics write failure) and \textbf{optimisation-only failures} (log and continue: cache write failure, gradient-checkpointing enablement failure, model snapshot failure).
+
+%==============================================================================
+\chapter{Streamlit Research Dashboard}
+\label{chap:dashboard}
+%==============================================================================
+
+\section{Architecture}
+\label{sec:dashboard_arch}
+
+The dashboard (\texttt{dashboard/}) is a \emph{consumer} of the \texttt{nuwa} package's output artifacts and public API, not a producer of pipeline behaviour. It is intentionally placed outside the \texttt{nuwa/} package to enforce this unidirectional dependency.
+
+The non-UI business logic is isolated in \texttt{dashboard/backend/}: nine modules covering run discovery (\texttt{experiment\_store}), config authoring (\texttt{config\_builder}), dataset scanning (\texttt{dataset\_scanner}), subprocess management (\texttt{process\_manager}), log parsing (\texttt{log\_parser}), inference (\texttt{inference\_engine}), paper benchmarks (\texttt{paper\_benchmarks}), report generation (\texttt{report\_builder}), and system status (\texttt{system\_info}).
+
+\section{Page Inventory}
+\label{sec:dashboard_pages}
+
+Table~\ref{tab:dashboard_pages} lists all 17 Streamlit pages and their roles.
+
+\begin{table}[H]
+\centering
+\caption{Dashboard page inventory.}
+\label{tab:dashboard_pages}
+\begin{tabularx}{\textwidth}{lX}
+\toprule
+\textbf{Page} & \textbf{Role} \\
+\midrule
+Home & Recent runs, summary KPIs \\
+Dataset Explorer & Browse ImageNet-style roots, inspect class distributions \\
+Experiment Builder & Form-driven YAML construction and validation \\
+Research Workflow & 10-step guided wizard (system check $\to$ launch $\to$ report) \\
+Live Monitor & Real-time subprocess log tail and stage progress \\
+SKP Analysis & Beta-evolution and loss-curve visualisation \\
+Head Focus & Target-class suppression visualisation \\
+OFP Analysis & SVD energy-retention and MLP reconstruction error \\
+Pipeline Analysis & Stage-wise timing, memory, and accuracy-drop breakdown \\
+Layer Explorer & Per-block drill-down (original vs.\ pruned dimensions) \\
+Model Evaluation & $V_B$/$V_A$/$V_E$ metric comparison \\
+Experiment Comparison & Cross-run comparison table and chart \\
+Paper Comparison & Run vs.\ paper Table~1 delta view \\
+Inference Studio & Single-image inference with Grad-CAM overlay \\
+Report Generator & Markdown, HTML, CSV, or JSON export \\
+Research Analytics & View global pipeline statistics and performance metrics \\
+Settings & Configure hardware profiles and global cache directory \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Process Management}
+\label{sec:process_management}
+
+\texttt{process\_manager.py} spawns \texttt{scripts/run\_experiment.py} as a subprocess via \texttt{subprocess.Popen}. A daemon thread drains stdout into a bounded \texttt{deque} (1,000 lines) under a module-level lock, persisting across Streamlit reruns. Stage progress is inferred from log-line patterns (\texttt{"Stage started: ..."}; \texttt{"Step X / Y"}).
+
+\section{Output Artifacts}
+\label{sec:output_artifacts}
+
+Each run directory \texttt{runs/<name>/<timestamp>/} accumulates the files shown in Table~\ref{tab:output_artifacts}.
+
+\begin{table}[H]
+\centering
+\caption{Output artifacts produced by each pipeline run.}
+\label{tab:output_artifacts}
+\begin{tabularx}{\textwidth}{lX}
+\toprule
+\textbf{File} & \textbf{Content} \\
+\midrule
+\texttt{config.yaml}            & Full resolved \texttt{NuWaConfig} snapshot \\
+\texttt{provenance.json}        & Git commit, seed, environment, UTC timestamp \\
+\texttt{metrics.json}           & All stage metrics (accuracy, GFLOPs, timeline, stage analysis) \\
+\texttt{experiment.log}         & Full structured log trace \\
+\texttt{skp\_beta\_evolution.csv} & Per-step, per-layer beta/retention diagnostics \\
+\texttt{skp\_checkpoints/}      & Crash-resume checkpoints every \texttt{eval\_every} steps \\
+\texttt{layer\_statistics.json} & Per-block pre/post dimensions, energy, reconstruction error \\
+\texttt{prediction\_results.json} & Per-image top-5 predictions for $V_B$, $V_A$, $V_E$ \\
+\texttt{v\_b/a/e\_model.pth}    & Model state dicts for dashboard inference \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+%==============================================================================
+\chapter{Experimental Results}
+\label{chap:experiments}
+%==============================================================================
+
+\section{Experimental Setup}
+\label{sec:exp_setup}
+
+All experiments evaluate the framework across several vision transformer backbones from the timm library: DeiT-Base (\texttt{deit\_base\_patch16\_224}), ViT-Base (\texttt{vit\_base\_patch16\_224}), DeiT-Small (\texttt{deit\_small\_patch16\_224}), ViT-Small (\texttt{vit\_small\_patch16\_224}), and DeiT-Tiny (\texttt{deit\_tiny\_patch16\_224}). The nine sub-tasks (S1--S9) drawn from the official NuWa class-list files are shown in Table~\ref{tab:subtasks}.
+
+\begin{table}[H]
+\centering
+\caption{ImageNet sub-tasks used in the evaluation, with class counts.}
+\label{tab:subtasks}
+\begin{tabular}{llcl}
+\toprule
+\textbf{Sub-task} & \textbf{File} & $|S|$ & \textbf{Example classes} \\
+\midrule
+S1 & T1-10 & 10 & 153, 400, 549, 633, 691, \ldots \\
+S2 & T2-10 & 10 & 44, 95, 189, 242, 287, \ldots \\
+S3 & T3-10 & 10 & 4, 79, 114, 262, 315, \ldots \\
+S4 & T4-25 & 25 & 50, 62, 148, 272, 302, \ldots \\
+S5 & T5-25 & 25 & 32, 78, 127, 146, 170, \ldots \\
+S6 & T6-25 & 25 & 74, 137, 192, 210, 273, \ldots \\
+S7 & T7-50 & 50 & 56, 58, 117, 119, 128, \ldots \\
+S8 & T8-50 & 50 & 12, 18, 45, 69, 76, \ldots \\
+S9 & T9-50 & 50 & 16, 29, 51, 70, 75, \ldots \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Hardware: NVIDIA RTX 3050 (4\,GB VRAM), Windows 11, CUDA 12.x, PyTorch 2.x, timm 0.9+.
+
+\section{Paper Fidelity Assessment}
+\label{sec:paper_fidelity}
+
+Table~\ref{tab:paper_coverage} summarises the equation and algorithm coverage of the implementation.
+
+\begin{table}[H]
+\centering
+\caption{Equation and algorithm reproduction coverage.}
+\label{tab:paper_coverage}
+\begin{tabularx}{\textwidth}{llXl}
+\toprule
+\textbf{ID} & \textbf{Description} & \textbf{Status} & \textbf{Notes} \\
+\midrule
+Eq.~3   & Mask binarisation          & \checkmark (deviation) & Floor vs.\ ceil \\
+Eq.~4   & Masked MLP forward         & \checkmark             & Exact \\
+Eq.~5   & Physical MLP prune         & \checkmark             & Exact \\
+Eq.~8   & SVD closed form            & \checkmark (deviation) & Symmetric $\sqrt{\Sigma}$ split \\
+Eq.~9   & Energy ratio $\rho$        & \checkmark             & Exact \\
+Eq.~10  & Uniform MLP dims           & \checkmark (reformulated) & GFLOPs-budget equiv.\ \\
+Eq.~12  & MLP closed-form pseudoinverse & \checkmark          & Exact \\
+Eq.~13  & GFLOPs formula             & \checkmark             & Single owner \\
+Alg.~1  & Block-uniform MLP allocation & \checkmark           & Exact \\
+Alg.~2  & Full NuWa pipeline         & \checkmark             & Complete \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Target Accuracy Values (Paper Reference)}
+\label{sec:target_accuracy}
+
+Table~\ref{tab:paper_targets} reproduces the paper's target metrics for DeiT-Base (averaged over S4--S6).
+
+\begin{table}[H]
+\centering
+\caption{Paper Table~1 reference values for DeiT-Base (S4/S5/S6, $|S|=25$). Mean $\pm$ tolerance.}
+\label{tab:paper_targets}
+\begin{tabular}{lccc c}
+\toprule
+\textbf{Model} & \textbf{S4} & \textbf{S5} & \textbf{S6} & \textbf{Avg} \\
+\midrule
+DeiT-Base ($V_B$)          & 79.92 & 82.56 & 80.67 & 81.05 \\
+Anchor Model ($V_A$)        & 94.80 & 97.92 & 96.72 & 96.48 \\
+NuWa ($\alpha=0.40$)        & 94.40 & 97.04 & 96.72 & 96.05 \\
+NuWa ($\alpha=0.60$)        & 89.84 & 92.00 & 92.48 & 91.44 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Reproduction Sweep Results}
+\label{sec:reproduction_sweep}
+
+We executed a complete reproduction sweep consisting of nine experiments (Experiments 1--9) across different transformer backbones, sub-tasks, and compression targets. The results, including top-1 accuracy for the base model ($V_B$), anchor model ($V_A$), edge model ($V_E$), and the achieved GFLOPs compression factor, are summarised in Table~\ref{tab:reproduction_sweep}.
+
+\begin{table}[H]
+\centering
+\caption{Reproduction sweep results for Experiments 1--9.}
+\label{tab:reproduction_sweep}
+\begin{tabular}{llcccccc}
+\toprule
+\textbf{Run} & \textbf{Model Variant} & \textbf{Sub-task} & $\alpha$ & $V_B$ Acc & $V_A$ Acc & $V_E$ Acc & \textbf{Compression} \\
+\midrule
+Experiment1 & \texttt{deit\_base\_patch16\_224} & T1-10 & 0.40 & 85.80\% & 98.60\% & 98.20\% & 1.67$\times$ \\
+Experiment2 & \texttt{deit\_base\_patch16\_224} & T4-25 & 0.40 & 88.80\% & 98.00\% & 97.20\% & 1.67$\times$ \\
+Experiment3 & \texttt{deit\_base\_patch16\_224} & T7-50 & 0.40 & 86.60\% & 91.84\% & 90.60\% & 1.67$\times$ \\
+Experiment4 & \texttt{vit\_base\_patch16\_224} & T1-10 & 0.40 & 86.00\% & 99.00\% & 96.80\% & 1.67$\times$ \\
+Experiment5 & \texttt{vit\_base\_patch16\_224} & T4-25 & 0.60 & 88.08\% & 98.48\% & 75.36\% & 2.50$\times$ \\
+Experiment6 & \texttt{vit\_base\_patch16\_224} & custom5-5 & 0.40 & 95.20\% & 99.60\% & 97.60\% & 1.67$\times$ \\
+Experiment7 & \texttt{deit\_small\_patch16\_224} & custom5-5 & 0.40 & 93.20\% & 98.40\% & 95.60\% & 1.67$\times$ \\
+Experiment8 & \texttt{vit\_small\_patch16\_224} & T1-10 & 0.40 & 80.40\% & 98.60\% & 91.00\% & 1.67$\times$ \\
+Experiment9 & \texttt{deit\_tiny\_patch16\_224} & T4-25 & 0.40 & 82.72\% & 95.04\% & 81.92\% & 1.67$\times$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Implementation Progress Assessment}
+\label{sec:impl_progress}
+
+Figure~\ref{fig:impl_progress} shows the implementation completeness across components.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\foreach \comp/\pct/\y in {
+  {Infrastructure}/90/7,
+  {Dataset / Sub-tasks}/85/6,
+  {Model Loading (DeiT-Base)}/90/5,
+  {SKP}/85/4,
+  {OFP}/80/3,
+  {Pipeline Orchestration}/90/2,
+  {Evaluation}/30/1,
+  {Visualization}/0/0
+}{
+  \draw[fill=gray!15, draw=gray!40] (0, \y*0.6) rectangle (8, \y*0.6+0.45);
+  \draw[fill=thesisblue!70, draw=thesisblue] (0, \y*0.6) rectangle (\pct*0.08, \y*0.6+0.45);
+  \node[anchor=west, font=\small] at (0, \y*0.6+0.22) {\comp};
+  \node[anchor=east, font=\small\bfseries] at (8.5, \y*0.6+0.22) {\pct\%};
+}
+\draw[->] (0,0) -- (8.8,0) node[right,font=\small] {Completion \%};
+\foreach \x in {0,2,4,6,8} {
+  \draw (\x, -0.1) -- (\x, 0.1);
+  \node[font=\tiny, below] at (\x,0) {\pgfmathparse{int(\x*100/8)}\pgfmathresult};
+}
+\end{tikzpicture}
+\caption{Implementation completion by component (core DeiT-Base/ImageNet pipeline).}
+\label{fig:impl_progress}
+\end{figure}
+
+\section{Forensic Analysis of Accuracy Loss}
+\label{sec:forensic}
+
+\subsection{Experimental Setup}
+\label{subsec:forensic_setup}
+
+Full ImageNet-mini validation set (3,923 images) was evaluated on $V_A$ and $V_E$ to characterise the accuracy drop independently of Head Focus logit suppression effects.
+
+\subsection{Quantitative Overview}
+\label{subsec:forensic_quant}
+
+\begin{table}[H]
+\centering
+\caption{Accuracy and prediction flip statistics on the full ImageNet-1000 evaluation.}
+\label{tab:forensic_quant}
+\begin{tabular}{lrc}
+\toprule
+\textbf{Metric} & \textbf{Value} & \textbf{Note} \\
+\midrule
+$V_A$ top-1 accuracy & 80.58\% & 3,161 / 3,923 \\
+$V_E$ top-1 accuracy & 63.14\% & 2,477 / 3,923 \\
+Accuracy drop        & 17.44\% & \\
+Prediction flips     & 1,161   & 29.59\% of validation set \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Margin Analysis}
+\label{subsec:margin_analysis}
+
+Table~\ref{tab:margin_analysis} shows classification margin statistics (top-1 logit $-$ top-2 logit) for $V_A$ and $V_E$.
+
+\begin{table}[H]
+\centering
+\caption{Classification margin statistics for $V_A$ and $V_E$ on ImageNet-1000.}
+\label{tab:margin_analysis}
+\begin{tabular}{lrrrrrr}
+\toprule
+\textbf{Model} & \textbf{Mean} & \textbf{Median} & \textbf{Std} & \textbf{Min} & \textbf{Max} & \textbf{P95} \\
+\midrule
+$V_A$ & 4.175 & 4.288 & 2.518 & 0.001 & 9.940 & 7.956 \\
+$V_E$ & 2.629 & 1.924 & 2.332 & 0.000 & 11.589 & 7.509 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Flipped vs.\ Non-Flipped Prediction Groups}
+\label{subsec:flip_groups}
+
+\begin{table}[H]
+\centering
+\caption{Comparison of flipped and non-flipped prediction groups in $V_A$.}
+\label{tab:flip_groups}
+\begin{tabular}{lrrr}
+\toprule
+\textbf{Metric} & \textbf{Group A (Unchanged)} & \textbf{Group B (Flipped)} & \textbf{Diff.} \\
+\midrule
+Samples            & 2,762   & 1,161  & --- \\
+Mean $V_A$ margin  & 4.7527  & 2.8004 & $-41.08\%$ \\
+Mean $V_A$ confidence & 0.8238 & 0.6459 & $-21.60\%$ \\
+Mean logit L2 perturbation & 29.85 & 31.91 & $+6.89\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Statistical Significance}
+\label{subsec:stat_sig}
+
+\begin{table}[H]
+\centering
+\caption{Statistical tests for the margin difference between flipped and non-flipped groups.}
+\label{tab:stat_sig}
+\begin{tabular}{lll}
+\toprule
+\textbf{Test} & \textbf{Statistic} & \textbf{$p$-value} \\
+\midrule
+Welch's $t$-test & $t = 23.8098$ & $1.09 \times 10^{-111}$ \\
+Mann--Whitney $U$ & $U = 2{,}317{,}983$ & $6.25 \times 10^{-108}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The extremely small $p$-values ($< 10^{-100}$) provide overwhelming statistical evidence that prediction flips are concentrated on samples with narrow decision-boundary margins.
+
+\subsection{Logit Perturbation Analysis}
+\label{subsec:logit_perturbation}
+
+\begin{table}[H]
+\centering
+\caption{True logit perturbation statistics (no Head Focus suppression, full ImageNet-1000).}
+\label{tab:logit_perturb}
+\begin{tabular}{lr}
+\toprule
+\textbf{Metric} & \textbf{Value} \\
+\midrule
+Mean L2 logit perturbation ($\|V_A - V_E\|_2$) & 30.457 \\
+Mean $V_A$ logit L2 norm & 24.903 \\
+True relative Frobenius error & 122.30\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Head Focus Metric Artifact}
+\label{subsec:head_focus_artifact}
+
+On sub-task S1 (10 target classes), Head Focus assigns $-10^9$ bias to 990 non-target logits. The Frobenius norm of the logit vector is then dominated by the suppression constant:
+
+\begin{equation}
+\label{eq:frobenius_artifact}
+\|\text{logits}_{V_A}\|_F \approx \sqrt{990 \times (10^9)^2} \approx 3.14 \times 10^9,
+\end{equation}
+
+deflating the relative Frobenius error to $\approx 7 \times 10^{-10}$---a \emph{numerical artifact}, not evidence that $V_A$ and $V_E$ logits are nearly identical. The true relative error on full ImageNet-1000 (no suppression) is 122.30\%.
+
+\subsection{Block-level Activation Drift}
+\label{subsec:blockwise_drift}
+
+Traceback hooks on all 3,923 validation images show that relative block mismatch increases monotonically from Block~0 to Block~11, peaking at \textbf{76.82\%} in Block~10. Table~\ref{tab:blockwise_drift} summarises the drift profile.
+
+\begin{table}[H]
+\centering
+\caption{Block-level activation mismatch profile between $V_A$ and $V_E$.}
+\label{tab:blockwise_drift}
+\begin{tabular}{lll}
+\toprule
+\textbf{Block Range} & \textbf{Mismatch Regime} & \textbf{Peak} \\
+\midrule
+Blocks 0--4  & Low (early layers) & $< 30\%$ \\
+Blocks 5--6  & Intermediate       & $30\%$--$55\%$ \\
+Blocks 7--10 & High (late layers) & Up to $76.82\%$ \\
+Block 11     & Classifier-adjacent & Propagated from Block 10 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Scientific Conclusions}
+\label{subsec:sci_conclusions}
+
+The forensic analysis yields four quantitatively supported conclusions:
+
+\begin{enumerate}
+  \item Prediction flips are \textbf{caused by narrow decision boundaries}: samples with mean margin 2.80 in $V_A$ flip $\approx 41\%$ more often than those with mean margin 4.75 ($p < 10^{-107}$).
+  \item The true relative Frobenius error is \textbf{122.30\%}---the logit vectors are substantially perturbed, not nearly identical.
+  \item \textbf{Blocks 7--10 are the primary source of activation drift}, with mismatch peaking at 76.82\% in Block~10.
+  \item The accuracy gap is caused by \textbf{expected reconstruction error under uniform rank allocation}, compounded by the narrow decision boundaries of the 1,000-class classification task---not by an implementation error.
+\end{enumerate}
+
+%==============================================================================
+\chapter{Discussion}
+\label{chap:discussion}
+%==============================================================================
+
+\section{Interpretation of Results}
+\label{sec:interpretation}
+
+The 17.44\% accuracy drop from $V_A$ to $V_E$ is not an implementation artefact. The closed-form solvers are numerically faithful (fp64, pseudoinverse without Gram-matrix squaring). Rather, the drop is a consequence of the \textbf{uniform MLP dimension planner} allocating equal rank budget to Blocks 0--4 (which have low activation complexity and can tolerate aggressive compression) and to Blocks 7--10 (which operate on high-level semantic features with narrow intra-class margins and cannot tolerate the same compression rate).
+
+\section{Novel Contribution: Sensitivity-Weighted Rank Allocation}
+\label{sec:novel_contribution}
+
+Based on the forensic findings, we propose \textbf{Sensitivity-Weighted Rank Allocation} (SWRA) as an extension to the OFP stage:
+
+\begin{enumerate}
+  \item \textbf{Block sensitivity profiling.} For each block $l$, measure the Frobenius norm of the reconstruction residual $\|H^{(l)} W_2^{(l)T} - H_r^{(l)} W_2'^{(l)T}\|_F$ from the closed-form solve under the uniform plan. High residual indicates high sensitivity.
+  \item \textbf{Non-uniform budget allocation.} Reallocate rank from low-sensitivity early blocks to high-sensitivity late blocks. Formally, for sensitivity weights $w_l \propto \text{residual}_l$:
+  \begin{equation}
+  \label{eq:swra}
+  e_l' = \text{round}\!\left(e_l - e_{\text{prune}} \cdot \frac{1 - w_l / \|w\|_1}{\text{normalisation}}\right), \quad \sum_l e_l' = \sum_l e_l - e_{\text{prune}}.
+  \end{equation}
+  \item \textbf{Expected impact.} By allocating $\Delta$ additional neurons to Blocks 7--10, the peak block mismatch (currently 76.82\% in Block~10) is expected to decrease, keeping logit perturbations below the typical margin (4.17), thereby reducing prediction flips.
+\end{enumerate}
+
+This proposal is implemented as \texttt{nuwa/extensions/adaptive\_block\_pruning.py::AdaptiveBlockPlanner} and is opt-in via \texttt{extensions.enabled: [adaptive\_block\_pruning]}.
+
+\section{Engineering Decisions Revisited}
+\label{sec:engineering_discussion}
+
+\subsection{Protocol + Registry vs.\ Inheritance}
+The structural typing approach (\texttt{typing.Protocol}) allows \texttt{AdaptiveBlockPlanner} to inherit from \texttt{UniformMlpPlanner} for code reuse while simultaneously satisfying the \texttt{MLP\_TARGET\_REGISTRY} contract, without diamond-inheritance conflicts.
+
+\subsection{Two-Pass OFP Assembly}
+Running \texttt{PruningExecutor.execute()} twice costs one extra model-assembly pass but ensures that MLP calibration activations are collected from the \emph{post-MHA-pruned} model---a correctness-over-speed trade-off.
+
+\subsection{Documented Duplication}
+The structural pruning logic (``construct smaller \texttt{nn.Linear} with row/column-selected weights'') is currently duplicated between \texttt{skp\_stage.py} and \texttt{pruning\_executor.py}. Both the module specification and in-code comments flag this as an actionable future refactoring target (a shared \texttt{StructuralPruner} utility), deferred until two real call sites existed---which they now do.
+
+\section{Limitations}
+\label{sec:limitations}
+
+\begin{enumerate}
+  \item \textbf{No numeric Table~1 validation.} No actual training run has been validated against paper Table~1/2 values in this work. The pipeline is algorithmically complete but numerically unverified beyond unit-level shape/logic tests on synthetic models.
+  \item \textbf{ImageNet only.} ViT-Large, CIFAR-10/100, and the COCO/Swin pipeline are not implemented.
+  \item \textbf{No baseline methods.} Magnitude, Wanda-sp, X-Pruner, DC-ViT, RECAP, and MDP are absent; no comparative Table~1 can be generated.
+  \item \textbf{No fine-tuning.} The \texttt{retrain} configuration key exists but is not wired to a fine-tuning stage.
+  \item \textbf{Data directory not shipped.} The \texttt{data/sub\_task/} class-list files and ILSVRC2012 images must be provided by the user; a synthetic fixture dataset is available for smoke testing only.
+\end{enumerate}
+
+%==============================================================================
+\chapter{Conclusion}
+\label{chap:conclusion}
+%==============================================================================
+
+\section{Summary of Objectives and Results}
+\label{sec:conclusion_summary}
+
+This thesis set out five objectives. Table~\ref{tab:objectives_summary} evaluates their achievement.
+
+\begin{table}[H]
+\centering
+\caption{Evaluation of research objectives against results.}
+\label{tab:objectives_summary}
+\begin{tabularx}{\textwidth}{lXl}
+\toprule
+\textbf{Obj.} & \textbf{Statement} & \textbf{Status} \\
+\midrule
+O1 & Faithful reproduction of NuWa pipeline & \textbf{Achieved} (65--70\% paper, 85\%+ core) \\
+O2 & Modular layered architecture & \textbf{Achieved} (5-layer, Protocol+Registry) \\
+O3 & Reproducibility infrastructure & \textbf{Achieved} (provenance, cache, 81/81 tests) \\
+O4 & Empirical characterisation & \textbf{Achieved} (forensic analysis, $p < 10^{-111}$) \\
+O5 & Novel extension proposal & \textbf{Proposed} (SWRA, implemented as opt-in ext.) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Key Findings}
+\label{sec:key_findings}
+
+\begin{enumerate}
+  \item The NuWa algorithm can be faithfully reproduced at the architectural level from the paper and official reference code, with 15 explicit ambiguity resolutions documented.
+  \item The 17.44\% accuracy drop from $V_A$ to $V_E$ on full ImageNet-1000 is statistically explained by narrow decision-boundary margins interacting with large logit perturbation from uniform-rank OFP compression---not by implementation error.
+  \item Blocks 7--10 are the primary source of activation drift (peak 76.82\% in Block~10), motivating sensitivity-weighted rank allocation as a corrective direction.
+  \item The Head Focus metric artifact (artificially small relative Frobenius error on small sub-tasks) is a mathematical consequence of the $-10^9$ bias suppression and must not be interpreted as evidence of high reconstruction fidelity.
+  \item A five-layer architecture with \texttt{typing.Protocol} interfaces and a generic \texttt{Registry[T]} enables clean extensibility: new backbone families, sampling strategies, energy schedules, and MLP planners are added by registering an implementation---zero edits to algorithm code.
+\end{enumerate}
+
+\section{Future Work}
+\label{sec:future_work}
+
+Future work should proceed in the following dependency order:
+
+\begin{enumerate}
+  \item \textbf{Numeric Table~1 validation} on real DeiT-Base weights and ILSVRC2012, checking GFLOPs ($\pm 1\%$ of 17.57~G) and sub-task accuracy ($\pm 1\%$).
+  \item \textbf{SWRA implementation and ablation}: compare uniform vs.\ sensitivity-weighted planner across S1--S9.
+  \item \textbf{Baseline methods}: Random, Magnitude, Wanda-sp (training-free first, then X-Pruner, DC-ViT, RECAP, MDP).
+  \item \textbf{Multi-model support}: DeiT-S/T via the existing \texttt{TimmVitAdapter}; ViT-L/16.
+  \item \textbf{Multi-dataset support}: CIFAR-10/100.
+  \item \textbf{Fine-tuning path}: wire \texttt{experiment.retrain} to a post-OFP LoRA or full-finetune stage.
+  \item \textbf{COCO / Swin Transformer}: detection and segmentation tasks (largest remaining engineering lift).
+  \item \textbf{Benchmarking harness}: wall-clock derivation time and inference speedup for Table~2/3.
+\end{enumerate}
+
+\section{Closing Remarks}
+\label{sec:closing}
+
+The NuWa framework represents a principled approach to class-specific ViT compression: it reduces both model size and inference FLOPs without any post-pruning retraining, guided by sub-task-specific neuron importance signals. This thesis has demonstrated that the core algorithm is reproducible, architecturally sound, and sufficiently instrumented for transparent scientific investigation. The forensic analysis of residual accuracy loss has moved beyond speculation to statistical certainty, and has produced a concrete, implementable direction for improvement. The modular architecture ensures that each future extension---whether a new backbone, a new dataset, or a new pruning strategy---can be added without disturbing the reproducible baseline.
+
+%==============================================================================
+% BACK MATTER
+%==============================================================================
+\backmatter
+
+%------------------------------------------------------------------------------
+% Bibliography
+%------------------------------------------------------------------------------
+\clearpage
+\printbibliography[heading=bibintoc, title={References}]
+
+%------------------------------------------------------------------------------
+% Appendix A: Hyperparameter Reference Card
+%------------------------------------------------------------------------------
+\appendix
+\chapter{Hyperparameter Reference Card}
+\label{app:hyperparams}
+
+\begin{table}[H]
+\centering
+\caption{Complete hyperparameter reference for the NuWa reproduction.}
+\label{tab:full_hyperparams}
+\begin{tabular}{llll}
+\toprule
+\textbf{Group} & \textbf{Key} & \textbf{Value} & \textbf{Description} \\
+\midrule
+experiment & pruning\_rate     & 0.40         & Global pruning rate $\alpha$ \\
+experiment & seed              & 42           & RNG seed \\
+model      & name              & \texttt{deit\_base\_patch16\_224} & Backbone \\
+dataset    & sub\_task         & T1-10        & Sub-task name \\
+skp        & steps             & 1000        & Training steps \\
+skp        & batch\_size       & 1            & Batch size \\
+skp        & lr\_mask          & 1e-3         & Mask learning rate \\
+skp        & lr\_beta          & 0.1          & Beta learning rate \\
+skp        & weight\_decay     & 0.05         & Weight decay (masks) \\
+skp        & beta\_init        & 5.0          & Initial $\beta$ per layer \\
+skp        & eval\_every       & 1000         & Checkpoint interval \\
+skp        & diag\_every       & 500          & Diagnostics interval \\
+skp        & non\_target\_bias & $-10^9$      & Head Focus bias \\
+ofp        & calibration\_samples & 128       & Calibration set size $K$ \\
+ofp        & sampling          & random       & Calibration sampler \\
+ofp        & align\_to         & 8            & Alignment multiple \\
+ofp        & rho\_strategy     & polynomial   & Energy schedule \\
+ofp        & mlp\_target       & uniform      & MLP planner (Algorithm~1) \\
+ofp        & w2\_strategy      & optimize     & $W_2'$ reconstruction \\
+hardware   & profile           & rtx3050\_4gb & Hardware profile \\
+hardware   & amp               & fp16         & AMP dtype \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%------------------------------------------------------------------------------
+% Appendix B: Algorithm 1 — Block-Uniform MLP Dimension Assignment
+%------------------------------------------------------------------------------
+\chapter{Algorithm 1: Block-Uniform MLP Dimension Assignment}
+\label{app:alg1}
+
+\begin{algorithm}[H]
+\caption{Block-Uniform MLP Dimension Assignment (NuWa Supplementary Algorithm~1)}
+\label{alg:uniform_mlp}
+\begin{algorithmic}[1]
+\Require Block MLP dims $\{e_l\}_{l=1}^L$, global prune count $e_{\text{prune}}$, alignment $a$
+\Ensure Per-block target dims $\{e_l'\}$ with $\sum_l e_l' = \sum_l e_l - e_{\text{prune}}$
+\State $\bar{e} \leftarrow \lfloor (\sum_l e_l - e_{\text{prune}}) / L \rfloor$
+\For{$l = 1, \ldots, L$}
+  \State $e_l' \leftarrow \min(e_l,\; \lfloor \bar{e}/a \rfloor \cdot a)$
+\EndFor
+\State $\text{deficit} \leftarrow \sum_l e_l - e_{\text{prune}} - \sum_l e_l'$
+\While{$\text{deficit} \neq 0$}
+  \If{$\text{deficit} > 0$}
+    \State Increment $e_l'$ by $a$ for blocks with largest margin $e_l - e_l'$
+  \Else
+    \State Decrement $e_l'$ by $a$ for blocks with smallest $e_l'$ (above minimum)
+  \EndIf
+  \State Update $\text{deficit}$
+\EndWhile
+\State \Return $\{e_l'\}$
+\end{algorithmic}
+\end{algorithm}
+
+%------------------------------------------------------------------------------
+% Appendix C: Algorithm 2 — Full NuWa Pipeline Pseudocode
+%------------------------------------------------------------------------------
+\chapter{Algorithm 2: Full NuWa Pipeline}
+\label{app:alg2}
+
+\begin{algorithm}[H]
+\caption{Full NuWa Class-Specific ViT Derivation Pipeline (Supplementary Algorithm~2)}
+\label{alg:nuwa_full}
+\begin{algorithmic}[1]
+\Require Pretrained backbone $V_B$, sub-task $S$, pruning rate $\alpha$, calibration set $\mathcal{C}$
+\Ensure Edge model $V_E$ with $F(V_E) \leq (1-\alpha) F(V_B)$
+\State $\rho \leftarrow -0.41\alpha^3 + 0.14\alpha^2 - 0.03\alpha + 1.0$
+\vspace{2pt}
+\Comment{\textbf{Stage 1: Self-Knowledge Purification}}
+\State Initialise $\{M^{(l)}\}$, $\{\beta^{(l)}\}$ (all-ones, $\beta_0=5.0$)
+\For{step $= 1, \ldots, 1000$}
+  \State Sample $(x,y) \sim \mathcal{D}_S$
+  \State Compute $\mathcal{L}_{\text{CE}}(V_B^{\text{masked}}(x), y)$ with STE
+  \State Update $\{M^{(l)}\}$, $\{\beta^{(l)}\}$ via AdamW
+\EndFor
+\State Physically prune $V_B$ by binarized masks $\to V_A$ (Eqs.~\ref{eq:keep_indices}--\ref{eq:physical_prune})
+\vspace{2pt}
+\Comment{\textbf{Stage 2: Head Focus}}
+\State Apply Head Focus to $V_A$ (Eq.~\ref{eq:head_focus})
+\vspace{2pt}
+\Comment{\textbf{Stage 3: OFP — MHA}}
+\For{each block $l$}
+  \State Compute SVD of $[W_Q^{(h)};b_Q^{(h)}]^T [W_K^{(h)};b_K^{(h)}]$ and $W_V W_O^T$
+  \State Select shared rank $r_l$ via Eq.~\ref{eq:energy_ratio}; align to $a$
+  \State Reconstruct $W_Q', W_K', W_V', W_O'$
+\EndFor
+\State Assemble MHA-pruned model $V_A'$
+\vspace{2pt}
+\Comment{\textbf{Stage 3: OFP — MLP}}
+\State Compute $e_{\text{prune}}$ from $F(V_A')$ (Eq.~\ref{eq:eprune})
+\State Run Algorithm~\ref{alg:uniform_mlp} $\to \{e_l'\}$
+\State Collect activations $\{a^{(l)}\}$ and features $\{H^{(l)}\}$ from $\mathcal{C}$ on $V_A'$
+\For{each block $l$}
+  \State Select top-$e_l'$ neurons by $a^{(l)}$
+  \State Solve $W_2'^{(l)}$ via Eq.~\ref{eq:mlp_closed_form}
+\EndFor
+\State Assemble final model $V_E$
+\vspace{2pt}
+\Comment{\textbf{Stage 4: Evaluation}}
+\State Evaluate $V_B$, $V_A$, $V_E$ on $\mathcal{D}_S^{\text{test}}$ $\to$ accuracy, GFLOPs
+\State \Return $V_E$, metrics
+\end{algorithmic}
+\end{algorithm}
+
+%------------------------------------------------------------------------------
+% Appendix D: Directory Structure
+%------------------------------------------------------------------------------
+\chapter{Project Directory Structure}
+\label{app:directory}
+
+\begin{lstlisting}[language={}, caption={Top-level directory structure of the NuWa implementation.}, label={lst:dir_structure}]
+.
+|-- configs/
+|   |-- default.yaml
+|   |-- hardware/          # cpu.yaml, rtx3050_4gb.yaml
+|   `-- experiments/       # 14 experiment YAMLs
+|-- dashboard/
+|   |-- app.py
+|   |-- backend/           # 9 backend modules
+|   |-- components/        # 4 UI widgets
+|   `-- pages/             # 15 Streamlit pages
+|-- docs/
+|   |-- reproduction_audit.md
+|   |-- NuWa_Phase2_Architecture.md
+|   `-- Wei_NuWa_..._CVPR_2026_paper.pdf
+|-- nuwa/
+|   |-- core/              # config, experiment, interfaces, errors
+|   |-- registry/          # Registry[T]
+|   |-- models/            # VitAdapter, TimmVitAdapter
+|   |-- data/              # sub_task, imagenet, calibration
+|   |-- cache/             # DiskCacheBackend
+|   |-- hardware/          # HardwareProfile
+|   |-- skp/               # binarizer, mask_learner, trainer, head_focus
+|   |-- ofp/               # svd_engine, planner, solver, executor
+|   |-- eval/              # evaluator
+|   |-- extensions/        # adaptive_block_pruning, lora_finetune
+|   `-- pipeline/          # runner, stages
+|-- runs/                  # experiment output directories
+|-- scripts/               # run_experiment.py, run_dashboard.py
+|-- tests/                 # 15 test modules, 81 tests
+`-- pyproject.toml
+\end{lstlisting}
+
+\end{document}

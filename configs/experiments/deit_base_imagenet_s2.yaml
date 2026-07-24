@@ -1,0 +1,12 @@
+experiment:
+  name: deit_base_imagenet_s2
+  seed: 42
+  output_dir: runs/${experiment.name}
+  pruning_rate: 0.40
+
+dataset:
+  name: imagenet
+  sub_task: T4-25
+  # Same source code works unmodified for the official ImageNet-1K: point this at the
+  # real dataset root later and re-run the exact same command. Nothing else changes.
+  root: 'C:\Users\Madhusudan\Desktop\ViT\data\fixtures\imagenet\imagenet-mini'

@@ -7,3 +7,6 @@ experiment:
 dataset:
   name: imagenet
   sub_task: T1-10
+  # Same source code works unmodified for the official ImageNet-1K: point this at the
+  # real dataset root later and re-run the exact same command. Nothing else changes.
+  root: 'C:\Users\Madhusudan\Desktop\ViT\data\fixtures\imagenet\imagenet-mini'

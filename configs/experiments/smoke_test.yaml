@@ -1,0 +1,30 @@
+experiment:
+  name: smoke_test
+  seed: 42
+  pruning_rate: 0.40
+
+model:
+  name: deit_tiny_patch16_224
+  pretrained: true
+
+dataset:
+  name: imagenet
+  sub_task: T1-10
+
+skp:
+  steps: 4
+  eval_every: 2
+
+ofp:
+  calibration_samples: 4
+
+hardware:
+  profile: cpu
+  max_calibration_chunk: 2
+
+pipeline:
+  stages:
+    - skp
+    - head_focus
+    - ofp
+    - eval

@@ -14,6 +14,7 @@ runs/
 
 # Data & checkpoints
 data/imagenet/
+data/fixtures/
 data/cifar*/
 *.pt
 *.pth
@@ -32,3 +33,8 @@ Thumbs.db
 .pytest_cache/
 .coverage
 htmlcov/
+
+# Local cache and temporary scratch files
+.cache/
+.nuwa_dashboard/
+scratch/

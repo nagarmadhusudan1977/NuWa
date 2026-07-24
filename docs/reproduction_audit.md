@@ -3,7 +3,7 @@
 **Paper:** NuWa: Deriving Lightweight Class-Specific Vision Transformers for Edge Devices (CVPR 2026)  
 **arXiv:** [2504.03118v2](https://arxiv.org/html/2504.03118v2)  
 **Official repo (reference only):** [CGCL-codes/NuWa](https://github.com/CGCL-codes/NuWa)  
-**First validation target:** DeiT-Base on ImageNet sub-tasks S1–S9 (Tables 1–2)
+**First validation target:** DeiT-Base on ImageNet sub-tasks S1ï¿½S9 (Tables 1ï¿½2)
 
 ---
 
@@ -11,8 +11,8 @@
 
 NuWa derives a class-specific edge ViT `V_E` from a pretrained base ViT `V_B` in two serial stages:
 
-1. **Self-Knowledge Purification (SKP)** — freeze `V_B`, learn binary masks on MLP neurons, produce anchor model `V_A`.
-2. **Optimization-based Fast Pruning (OFP)** — SVD on MHA QK/VO dimensions, then closed-form least-squares on MLP `W_2`, with no post-pruning retraining.
+1. **Self-Knowledge Purification (SKP)** ï¿½ freeze `V_B`, learn binary masks on MLP neurons, produce anchor model `V_A`.
+2. **Optimization-based Fast Pruning (OFP)** ï¿½ SVD on MHA QK/VO dimensions, then closed-form least-squares on MLP `W_2`, with no post-pruning retraining.
 
 ```mermaid
 flowchart LR
@@ -71,14 +71,14 @@ Source: main paper Sec. 4 + Suppl. Table 9.
 | SKP | mask init | ones | `skp.mask_init` |
 | SKP | scope | MLP only | `skp.apply_to: mlp` |
 | SKP | eval interval | every 1000 steps (official) | `skp.eval_every` |
-| OFP | rho | `-0.41?³ + 0.14?² - 0.03? + 1.0` | derived from `experiment.pruning_rate` |
+| OFP | rho | `-0.41?ï¿½ + 0.14?ï¿½ - 0.03? + 1.0` | derived from `experiment.pruning_rate` |
 | OFP | calibration samples K | 128 | `ofp.calibration_samples` |
 | OFP | sampling | random | `ofp.sampling: random` |
 | OFP | MLP target arch | uniform (Algorithm 1) | `ofp.mlp_target: uniform` |
 | OFP | dim alignment | multiples of 8 | `ofp.align_to: 8` |
 | OFP | W2 strategy | closed-form optimize | `ofp.w2_strategy: optimize` |
 | Eval | pruning rates ? | 0.40, 0.60 | `experiment.pruning_rate` |
-| Eval | sub-tasks | S1/10 … S9/50 | `dataset.sub_task` |
+| Eval | sub-tasks | S1/10 ï¿½ S9/50 | `dataset.sub_task` |
 | Eval | seed | 42 (official default) | `experiment.seed` |
 
 **Rho polynomial (official `pruning2energy`):**
@@ -91,7 +91,7 @@ At ?=0.40 ? ??0.93; at ?=0.60 ? ??0.87.
 
 ---
 
-## 4. ImageNet Sub-Tasks S1–S9
+## 4. ImageNet Sub-Tasks S1ï¿½S9
 
 Paper Table 1 uses nine fixed sub-tasks. Class IDs from official `data/sub_task/imagenet/`:
 
@@ -113,7 +113,7 @@ Paper Table 1 uses nine fixed sub-tasks. Class IDs from official `data/sub_task/
 
 ## 5. Table 1 Target Metrics (DeiT-Base)
 
-Reference values for acceptance (±1% initial tolerance):
+Reference values for acceptance (ï¿½1% initial tolerance):
 
 | Row | S4/25 | S5/25 | S6/25 | Avg |
 |-----|-------|-------|-------|-----|
@@ -122,7 +122,7 @@ Reference values for acceptance (±1% initial tolerance):
 | NuWa ?=0.40 | 94.40 | 97.04 | 96.72 | 96.05 |
 | NuWa ?=0.60 | 89.84 | 92.00 | 92.48 | 91.44 |
 
-Full S1–S9 values are in paper Table 1.
+Full S1ï¿½S9 values are in paper Table 1.
 
 **Base ViT GFLOPs:** 17.57 G (paper Table 3).  
 **Anchor pruning rate:** ~22.61% average (Fig. 9).
@@ -243,7 +243,7 @@ Each item: paper statement ? official repo behavior ? our implementation decisio
 
 - argparse instead of YAML config
 - No git commit / environment provenance
-- Large monolithic files (~23–26 KB)
+- Large monolithic files (~23ï¿½26 KB)
 - Optional wandb instead of structured run artifacts
 
 ---
@@ -267,19 +267,19 @@ Target: **17.57 GFLOPs** for unpruned DeiT-Base.
 
 ## 9. Reproducibility Checklist
 
-Acceptance criteria for Phase 2+ (DeiT-Base / ImageNet S1–S9):
+Acceptance criteria for Phase 2+ (DeiT-Base / ImageNet S1ï¿½S9):
 
-- [ ] DeiT-Base pretrained loads via timm; GFLOPs within ±1% of 17.57 G
-- [ ] Sub-task class lists match official T1-10 … T9-50 files
+- [ ] DeiT-Base pretrained loads via timm; GFLOPs within ï¿½1% of 17.57 G
+- [ ] Sub-task class lists match official T1-10 ï¿½ T9-50 files
 - [ ] SKP: 10k steps, batch=1, lr_mask=1e-3, lr_beta=0.1, wd=0.05
-- [ ] SKP alone yields anchor pruning rate ~22.61% (±2%)
-- [ ] Anchor accuracy matches Table 1 "Anchor Model" (±1% per sub-task)
+- [ ] SKP alone yields anchor pruning rate ~22.61% (ï¿½2%)
+- [ ] Anchor accuracy matches Table 1 "Anchor Model" (ï¿½1% per sub-task)
 - [ ] Head focus applied: non-target bias = -1e9
 - [ ] OFP: rho from polynomial; K=128 random calibration samples
 - [ ] MHA dims aligned to multiples of 8
 - [ ] MLP uniform block pruning via Algorithm 1
-- [ ] NuWa @ ?=0.40 matches Table 1 NuWa row (±1%)
-- [ ] NuWa @ ?=0.60 matches Table 1 NuWa row (±1%)
+- [ ] NuWa @ ?=0.40 matches Table 1 NuWa row (ï¿½1%)
+- [ ] NuWa @ ?=0.60 matches Table 1 NuWa row (ï¿½1%)
 - [ ] No retraining between SKP, OFP, or after OFP
 - [ ] Every run writes config snapshot, provenance.json, metrics.json
 - [ ] All hyperparameters traceable to YAML + this audit doc

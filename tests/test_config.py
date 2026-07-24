@@ -18,7 +18,7 @@ def test_load_config_merges_defaults() -> None:
     config = load_config(EXPERIMENT_CONFIG)
     assert config.experiment.name == "deit_base_imagenet_s1"
     assert config.experiment.seed == 42
-    assert config.skp.steps == 10000
+    assert config.skp.steps == 1000
     assert config.skp.lr_mask == 0.001
     assert config.ofp.calibration_samples == 128
 
